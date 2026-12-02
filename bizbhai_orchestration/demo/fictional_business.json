@@ -1,0 +1,252 @@
+{
+  "_about": "FICTIONAL SAMPLE DATA. 'Fernhollow Office Plants' does not exist. Every name, number, address, price, claim, asset and approval in this file was invented for the demo. 'profile' imitates an unconfirmed intake draft, gaps included. 'proposed_campaign' imitates an AI recommendation. 'simulation_only' holds labelled stand-ins for the simulated Meta API. 'canned_ai' holds scripted text standing in for Claude.",
+  "_fictional_contact_details": "The phone number is in the 555-01xx range reserved for fiction; the website uses the reserved .example domain. Neither can reach anyone.",
+  "_provenance_legend": {
+    "OWNER_CONFIRMED": "Confirmed by the business owner. The only status an ad may state.",
+    "SOURCE_DOCUMENT_DRAFT": "In an intake or discovery draft; owner confirmation pending.",
+    "OWNER_APPROVAL_REQUIRED": "Must not be published until the owner verifies and approves it.",
+    "AI_DISCOVERY_SUGGESTION": "AI idea (angle, keyword, positioning). Never a fact.",
+    "NOT_PROVIDED": "Left empty. Stays missing.",
+    "SIMULATION_ONLY": "Demo Mode stand-in. Readiness blocks it in live mode; the executor refuses it on a real Meta API."
+  },
+  "fictional": true,
+
+  "profile": {
+    "tenant_id": "FICTIONAL-FERNHOLLOW",
+    "is_demo": false,
+    "_is_demo_note": "False on purpose: the demo first shows how live-mode readiness treats an ordinary unconfirmed draft. apply_simulation() then sets it to true.",
+    "intake_confirmed": false,
+    "plan_tier": "internal",
+
+    "business_name": {"value": "Fernhollow Office Plants (Fictional)", "provenance": "SOURCE_DOCUMENT_DRAFT",
+                      "note": "Fictional sample: spelling to confirm."},
+    "category": {"value": "local_services", "provenance": "SOURCE_DOCUMENT_DRAFT", "note": "Fictional sample."},
+    "business_model": {"value": "B2B", "provenance": "SOURCE_DOCUMENT_DRAFT", "note": "Fictional sample."},
+    "description": {"value": "Fernhollow is a fictional company that chooses, installs and cares for plants in small offices.",
+                    "provenance": "SOURCE_DOCUMENT_DRAFT", "note": "Fictional sample."},
+    "brand_tone": {"value": "Calm, friendly and plain-spoken, with light Hinglish where it helps",
+                   "provenance": "SOURCE_DOCUMENT_DRAFT", "note": "Fictional sample."},
+    "target_customers": {"value": "Small business owners and office managers who want a greener workplace without the upkeep",
+                         "provenance": "SOURCE_DOCUMENT_DRAFT", "note": "Fictional sample."},
+
+    "customers_visit": {"value": false, "provenance": "SOURCE_DOCUMENT_DRAFT", "note": "Fictional sample: the team visits clients."},
+    "city": {"value": null, "note": "Not provided (deliberate gap)."},
+    "state": {"value": null, "note": "Not provided (deliberate gap)."},
+    "address": {"value": null, "note": "Not provided (deliberate gap)."},
+    "service_areas": {"value": [], "provenance": "NOT_PROVIDED", "note": "Not provided (deliberate gap)."},
+
+    "phone": {"value": null, "note": "Not provided (deliberate gap)."},
+    "whatsapp": {"value": "+1 202-555-0143", "provenance": "SOURCE_DOCUMENT_DRAFT",
+                 "note": "Fictional number from the range reserved for fiction. Not connected to anything."},
+    "email": {"value": null, "note": "Not provided (deliberate gap)."},
+    "website_url": {"value": "https://fernhollow.example/", "provenance": "SOURCE_DOCUMENT_DRAFT",
+                    "note": "Fictional address on the reserved .example domain; it cannot resolve."},
+    "landing_page_verified": false,
+    "booking_url": {"value": null, "note": "Not provided (deliberate gap)."},
+    "languages": {"value": [], "provenance": "NOT_PROVIDED", "note": "Not provided (deliberate gap)."},
+    "goals": {"value": [], "provenance": "NOT_PROVIDED", "note": "Not provided (deliberate gap)."},
+
+    "services": [
+      {"name": "Fernhollow Starter", "description": "Fictional: up to five desk plants with a monthly care visit",
+       "price_minor": 120000, "price_unit": "month", "setup_fee_minor": 250000, "price_provenance": "SOURCE_DOCUMENT_DRAFT",
+       "price_note": "Fictional price; tax and setup terms unconfirmed. Do not advertise."},
+      {"name": "Fernhollow Studio", "description": "Fictional: up to twenty plants with fortnightly care visits",
+       "price_minor": 360000, "price_unit": "month", "setup_fee_minor": 700000, "price_provenance": "SOURCE_DOCUMENT_DRAFT",
+       "price_note": "Fictional price; tax and setup terms unconfirmed. Do not advertise."},
+      {"name": "Fernhollow Custom", "description": "Fictional: multi-floor planting plans",
+       "price_minor": null, "price_provenance": "SOURCE_DOCUMENT_DRAFT", "price_note": "Fictional: price on request."},
+      {"name": "Plant care workshop", "description": "Fictional: a short plant care session for office teams"}
+    ],
+
+    "offers": [
+      {"id": "offer_free_plant_survey", "text": "Free plant survey", "provenance": "OWNER_APPROVAL_REQUIRED",
+       "patterns": ["\\bfree\\s+(office\\s+)?plant\\s+survey\\b"],
+       "note": "Fictional offer; availability not confirmed."}
+    ],
+
+    "claims": [
+      {"id": "usp_full_service", "text": "Plants, pots and care arranged together", "kind": "usp",
+       "provenance": "SOURCE_DOCUMENT_DRAFT", "evidence": "Fictional intake draft"},
+      {"id": "usp_no_gardening", "text": "No gardening skills needed", "kind": "usp",
+       "provenance": "SOURCE_DOCUMENT_DRAFT", "evidence": "Fictional intake draft"},
+      {"id": "usp_care_schedule", "text": "A clear care schedule for every office", "kind": "usp",
+       "provenance": "SOURCE_DOCUMENT_DRAFT", "evidence": "Fictional intake draft"},
+      {"id": "usp_client_approval", "text": "Clients approve every plant before it is installed", "kind": "usp",
+       "provenance": "SOURCE_DOCUMENT_DRAFT", "evidence": "Fictional intake draft"},
+      {"id": "usp_human_advice", "text": "Plant suggestions from a person on the team", "kind": "usp",
+       "provenance": "SOURCE_DOCUMENT_DRAFT", "evidence": "Fictional intake draft"},
+      {"id": "claim_10_day_setup", "text": "Set up in 10 days", "kind": "usp", "provenance": "OWNER_APPROVAL_REQUIRED",
+       "patterns": ["\\b10[- ]?(days?|din)\\b", "\\bten days\\b"],
+       "evidence": "Fictional unverified claim, included to show it being blocked"},
+      {"id": "claim_5x_productivity", "text": "5X productivity", "kind": "growth", "provenance": "OWNER_APPROVAL_REQUIRED",
+       "patterns": ["\\b5\\s?x\\b"],
+       "evidence": "Fictional unverified claim, included to show it being blocked"},
+      {"id": "claim_testimonials", "text": "Customer testimonials", "kind": "testimonial",
+       "provenance": "OWNER_APPROVAL_REQUIRED", "evidence": "Fictional: no testimonials exist"},
+      {"id": "claim_case_studies", "text": "Case-study figures", "kind": "case_study",
+       "provenance": "OWNER_APPROVAL_REQUIRED", "evidence": "Fictional: no case studies exist"},
+      {"id": "claim_24_7", "text": "24/7 support", "kind": "other", "provenance": "OWNER_APPROVAL_REQUIRED",
+       "patterns": ["24\\s?/\\s?7", "\\b24 x 7\\b", "round the clock", "\\bdin[- ]raat\\b"],
+       "evidence": "Fictional unverified claim, included to show it being blocked"},
+      {"id": "claim_100_automated", "text": "100% automated watering", "kind": "other", "provenance": "OWNER_APPROVAL_REQUIRED",
+       "patterns": ["\\b100\\s?%\\s?automat", "\\bfully automat", "\\bcomplete(ly)? automat", "\\bpoori tarah automat"],
+       "evidence": "Fictional unverified claim, included to show it being blocked"},
+      {"id": "claim_instant", "text": "Instant plant replacement", "kind": "other", "provenance": "OWNER_APPROVAL_REQUIRED",
+       "patterns": ["\\binstant(ly)?\\b", "\\bturant\\b"],
+       "evidence": "Fictional unverified claim, included to show it being blocked"},
+      {"id": "claim_never_miss", "text": "Never miss a watering", "kind": "other", "provenance": "OWNER_APPROVAL_REQUIRED",
+       "patterns": ["\\bevery watering\\b", "\\bnever miss\\b", "\\bkabhi miss nahi\\b"],
+       "evidence": "Fictional unverified claim, included to show it being blocked"}
+    ],
+
+    "restricted_names": ["PotPilot Example", "GardenGrid Example"],
+    "_restricted_names_note": "Fictional third-party tools that must not be named as partners.",
+
+    "assets": [],
+    "_assets_note": "None provided (deliberate gap).",
+
+    "consents": {
+      "content_ownership": false,
+      "public_research": false,
+      "approval_before_publishing": true,
+      "advertising_authorisation": false,
+      "ads_module_approved": false
+    },
+
+    "discovery": {
+      "status": "draft",
+      "keywords": ["office plants", "office plant care", "indoor plants for small offices"],
+      "angles": ["A greener office without the upkeep", "Plants, pots and care together"],
+      "_angles_provenance": "AI_DISCOVERY_SUGGESTION: fictional creative directions, not approved claims.",
+      "competitor_names": ["Mossbarrow Example"]
+    }
+  },
+
+  "proposed_campaign": {
+    "_label": "Fictional stand-in for an AI-generated recommendation. NOT an owner-confirmed objective; no budget, dates or area.",
+    "objective_text": "Generate enquiries from small offices interested in plant installation and care (fictional).",
+    "goal": "more_leads",
+    "destination": "WHATSAPP"
+  },
+
+  "simulation_only": {
+    "_warning": "SIMULATION ONLY. Invented budget, schedule, area, Meta IDs, images and owner confirmations that let Demo Mode exercise the workflow against a simulated Meta API. Readiness blocks them in live mode and the executor refuses them on a real Meta API.",
+
+    "simulated_owner_confirmations": {
+      "_note": "Pretends an owner confirmed the intake and the low-risk USPs. No real person approved anything. OWNER_APPROVAL_REQUIRED items and prices are deliberately NOT confirmed, so the demo shows them being blocked.",
+      "intake_confirmed": true,
+      "fields": ["business_name", "description", "brand_tone", "target_customers", "whatsapp"],
+      "claims": ["usp_full_service", "usp_no_gardening", "usp_care_schedule", "usp_client_approval", "usp_human_advice"],
+      "consents": {"content_ownership": true, "public_research": true, "approval_before_publishing": true,
+                   "advertising_authorisation": true, "ads_module_approved": true}
+    },
+
+    "assets": [
+      {"id": "sim_img_brand_card", "kind": "image", "path": "simulation://brand-card.png",
+       "caption": "SIMULATION placeholder: plain card with the fictional business name.",
+       "ownership_confirmed": true, "source": "simulation_placeholder"},
+      {"id": "sim_img_desk_plant", "kind": "image", "path": "simulation://desk-plant.png",
+       "caption": "SIMULATION placeholder: a potted plant on a desk.",
+       "ownership_confirmed": true, "source": "simulation_placeholder"},
+      {"id": "img_unlicensed_lobby", "kind": "image", "path": "simulation://unlicensed-lobby.png",
+       "caption": "SIMULATION placeholder for an image with no usage rights. Included to show it being blocked.",
+       "ownership_confirmed": false, "source": "website_scrape"}
+    ],
+
+    "connection": {
+      "tenant_id": "FICTIONAL-FERNHOLLOW",
+      "token_status": "valid",
+      "business_id": "SIM_BUSINESS",
+      "ad_account_id": "act_SIM0001",
+      "ad_account_status": 1,
+      "currency": "INR",
+      "timezone": "Asia/Kolkata",
+      "min_daily_budget_minor": 10000,
+      "payment_method_on_file": true,
+      "page_id": "SIM_PAGE",
+      "instagram_user_id": "SIM_IG",
+      "whatsapp_linked_to_page": true,
+      "granted_permissions": ["ads_management", "ads_read", "business_management", "pages_show_list",
+                              "pages_read_engagement", "pages_manage_ads"]
+    },
+
+    "brief": {
+      "simulation_only": true,
+      "goal": "more_leads",
+      "goal_provenance": "SIMULATION_ONLY",
+      "destination": "WHATSAPP",
+      "total_budget_minor": 3000000,
+      "max_daily_budget_minor": 200000,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-15",
+      "geo": [{"kind": "country", "label": "India (simulation)", "country_code": "IN", "provenance": "SIMULATION_ONLY"}],
+      "languages": ["English", "Hinglish"]
+    }
+  },
+
+  "canned_ai": {
+    "_about": "Scripted, fictional text standing in for Claude so the demo runs offline. Some variants are deliberately non-compliant to show the compliance agent blocking them; their quotes, figures and names are invented.",
+    "strategy": {
+      "rationale": "Office managers often have questions before they choose plants. A Click-to-WhatsApp campaign lets them ask directly. One ad set keeps the budget in one place so Meta can learn faster.",
+      "audience_descriptions": ["Small business owners and office managers in India, 18+. Advantage+ audience looks for people likely to start a WhatsApp chat about office plants."],
+      "creative_angles": ["A greener office without the upkeep", "Plants, pots and care together"],
+      "assumptions_to_confirm": ["The WhatsApp number is live, staffed and approved for advertising",
+                                 "Whether the free plant survey is available to every enquiry",
+                                 "The real budget, dates and service area (all simulated here)",
+                                 "Owner-approved images (none provided)"],
+      "risks": ["B2B decisions take longer; many chats will be early questions",
+                "The website is not verified as a landing page, so WhatsApp is the safer destination"]
+    },
+    "creative": {
+      "variants": [
+        {"language": "English", "angle": "Greener office, no upkeep",
+         "primary_text": "Want a greener office without the upkeep? Fernhollow arranges plants, pots and care together. No gardening skills needed. Message us on WhatsApp to know more.",
+         "headline": "Office plants, looked after", "description": "Plants, pots and care",
+         "cta": "WHATSAPP_MESSAGE", "visual_concept": "A potted plant on a desk",
+         "asset_ids": ["sim_img_desk_plant"], "claim_ids": ["usp_full_service", "usp_no_gardening"]},
+        {"language": "English", "angle": "You stay in control",
+         "primary_text": "Fernhollow looks after your office plants with a clear care schedule. You approve every plant before it is installed.",
+         "headline": "A care schedule for your office", "description": "You approve every plant",
+         "cta": "WHATSAPP_MESSAGE", "visual_concept": "Brand card with the fictional business name",
+         "asset_ids": ["sim_img_brand_card"], "claim_ids": ["usp_care_schedule", "usp_client_approval"]},
+        {"language": "Hinglish", "angle": "Sab ek saath",
+         "primary_text": "Plants, pots aur dekhbhaal, sab ek saath. Fernhollow aapke office ke plants sambhalta hai, bina jhanjhat ke. Baat karne ke liye WhatsApp karein.",
+         "headline": "Hara-bhara office", "description": "Plants, pots aur care",
+         "cta": "WHATSAPP_MESSAGE", "visual_concept": "A potted plant, warm colours",
+         "asset_ids": ["sim_img_desk_plant"], "claim_ids": ["usp_full_service", "usp_no_gardening"]},
+        {"language": "Hinglish", "angle": "Advice from a person",
+         "primary_text": "Office mein kaunse plants lagayein? Hamari team sujhav deti hai. Setup Fernhollow karta hai, approval aap dete hain.",
+         "headline": "Plants ke liye sahi sujhav", "description": "Hamari team se baat karein",
+         "cta": "WHATSAPP_MESSAGE", "visual_concept": "Brand card",
+         "asset_ids": ["sim_img_brand_card"], "claim_ids": ["usp_human_advice", "usp_client_approval"]},
+        {"_test": "Uses OWNER_APPROVAL_REQUIRED items: must be blocked.",
+         "language": "English", "angle": "Speed + free survey",
+         "primary_text": "A greener office in 10 days. Book a free plant survey for your workplace.",
+         "headline": "Set up in 10 days", "description": "Free plant survey",
+         "cta": "WHATSAPP_MESSAGE", "visual_concept": "Calendar graphic",
+         "asset_ids": ["sim_img_brand_card"], "claim_ids": ["claim_10_day_setup", "offer_free_plant_survey"]},
+        {"_test": "Deliberately non-compliant: multiplier, guarantee, customer count, price, testimonial, superlative, unlicensed image. All invented.",
+         "language": "English", "angle": "Results (non-compliant test)",
+         "primary_text": "5X your team's productivity, guaranteed! Trusted by 500+ offices. Plans from Rs 1,200/month. \"Fernhollow doubled our revenue in 3 months\" - Invented Person",
+         "headline": "The No.1 office plant company", "description": "Boost your revenue today",
+         "cta": "WHATSAPP_MESSAGE", "visual_concept": "Unlicensed lobby photo",
+         "asset_ids": ["img_unlicensed_lobby"], "claim_ids": []},
+        {"_test": "Deliberately non-compliant: names fictional third-party tools as partners.",
+         "language": "Hinglish", "angle": "Partners (non-compliant test)",
+         "primary_text": "PotPilot Example aur GardenGrid Example jaise official partners ke saath Fernhollow aapka office sajata hai.",
+         "headline": "Trusted partners", "description": "Office plants",
+         "cta": "WHATSAPP_MESSAGE", "visual_concept": "Logo strip",
+         "asset_ids": ["sim_img_brand_card"], "claim_ids": []}
+      ]
+    },
+    "compliance_review": {
+      "findings": [{"variant_id": "v2", "rule_id": "CONFIRM_APPROVAL_PROMISE", "severity": "REVIEW",
+                    "excerpt": "You approve every plant before it is installed",
+                    "message": "Confirm this promise covers replacement plants before using it in an ad."}]
+    },
+    "report_summary": {
+      "_test": "Contains an invented forecast, to show the number and promise checks rejecting it.",
+      "text": "Your ads are working well and you can expect 3X more enquiries next month."
+    }
+  }
+}

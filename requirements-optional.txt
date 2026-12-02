@@ -1,0 +1,8 @@
+# The demo and the tests need only the Python standard library (3.11+).
+# Install this file only for the extras below:  pip install -r requirements-optional.txt
+
+# run_demo --claude: real Claude text instead of the scripted responses (Meta stays simulated).
+anthropic>=2.6.0
+
+# Time zones other than Asia/Kolkata and UTC on systems without a zone database (e.g. Windows).
+tzdata; sys_platform == "win32"

@@ -1,0 +1,13 @@
+﻿__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+demo_output/
+demo_claude_output/
+*.log
+bizbhai_orchestration/demo/demo_bizbhai.json
+docs/meta-ads-architecture.md
+bizbhai_orchestration/demo/demo_sample.json
