@@ -1,0 +1,488 @@
+{
+ "client": "example-studio",
+ "note": "Fictional example. Replace with a real client's approved scripts.",
+ "scripts": [
+  {
+   "id": "A",
+   "name": "example-ad-A-teams",
+   "status": "approved-script",
+   "language": "en",
+   "voice": "af_heart",
+   "lang": "en-us",
+   "speed": 1.0,
+   "seed": 11,
+   "scenes": [
+    {
+     "type": "hook",
+     "photo": "sample-team.jpg",
+     "pos": "50% 40%",
+     "kick": "Is your team feeling",
+     "b1": "Desk",
+     "b2": "Fatigue?",
+     "voice": [
+      "Is your team feeling tired at their desks?"
+     ]
+    },
+    {
+     "type": "circle",
+     "photo": "sample-teacher.jpg",
+     "pos": "50% 40%",
+     "kick": "Sunrise Yoga brings",
+     "big": "Yoga",
+     "tail": "to your workplace.",
+     "voice": [
+      "Sunrise Yoga Studio brings yoga to your workplace."
+     ]
+    },
+    {
+     "type": "phone",
+     "lines": [
+      "{Planned} for your team,",
+      "online or in person."
+     ],
+     "page": "programs-page.png",
+     "scroll": [
+      -1038,
+      -1938
+     ],
+     "voice": [
+      "Every session is planned for your team, online or in person."
+     ]
+    },
+    {
+     "type": "pills",
+     "photo": "sample-team.jpg",
+     "items": [
+      "Certified yoga teachers",
+      "Classes online or in person",
+      "Small group sessions"
+     ],
+     "voice": [
+      "Taught by certified yoga teachers."
+     ]
+    },
+    {
+     "type": "end",
+     "big1": "Message us on",
+     "big2": "WhatsApp",
+     "h2": "to know more.",
+     "button": "Message us on WhatsApp",
+     "sub": "Team yoga programs",
+     "voice": [
+      "Message us on WhatsApp to know more."
+     ]
+    }
+   ],
+   "claims": [
+    "Certified yoga teachers",
+    "Classes online or in person",
+    "Small group sessions",
+    "Programs for teams and schools"
+   ],
+   "image": {
+    "photo": "sample-team.jpg",
+    "crop": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "fcrop": [
+     0,
+     0.1,
+     1,
+     0.7
+    ],
+    "head": "Yoga for busy teams",
+    "sub": "Short sessions planned for your team. Online or in person.",
+    "cta": "Ask about a team program",
+    "tag": "Certified yoga teachers  |  Sample city",
+    "primary": "Short sessions planned for your team. Online or in person.",
+    "headline": "Yoga for busy teams",
+    "desc": "Online or in person."
+   }
+  },
+  {
+   "id": "B",
+   "name": "example-ad-B-whatsapp",
+   "status": "approved-script",
+   "language": "en",
+   "voice": "af_bella",
+   "lang": "en-us",
+   "speed": 1.0,
+   "seed": 12,
+   "scenes": [
+    {
+     "type": "hook",
+     "photo": "sample-group.jpg",
+     "pos": "50% 45%",
+     "kick": "Planning a",
+     "b1": "Yoga",
+     "b2": "Program",
+     "foot": "for your team?",
+     "voice": [
+      "Planning a yoga program for your team?"
+     ]
+    },
+    {
+     "type": "chat",
+     "h1": [
+      "Just message us",
+      "on {WhatsApp,}"
+     ],
+     "h2": [
+      "and {choose} what",
+      "you need."
+     ],
+     "messages": [
+      [
+       "me",
+       "Hi, we want a yoga program for our team."
+      ],
+      [
+       "biz",
+       "Hello! Thank you for contacting Sunrise Yoga Studio. Reply TEAM or SCHOOL to know more."
+      ],
+      [
+       "me",
+       "TEAM"
+      ],
+      [
+       "biz",
+       "We plan each program around your team. Tell us about your team and we will share details."
+      ]
+     ],
+     "voice": [
+      "Just send us a message on WhatsApp.",
+      "Choose what you need, and tell us about your team."
+     ]
+    },
+    {
+     "type": "pills",
+     "photo": "sample-group.jpg",
+     "items": [
+      "Programs built around your team",
+      "Classes online or in person",
+      "Certified yoga teachers"
+     ],
+     "voice": [
+      "Online or in person, built around your people."
+     ]
+    },
+    {
+     "type": "end",
+     "big1": "Message us on",
+     "big2": "WhatsApp",
+     "h2": "to know more.",
+     "button": "Message us on WhatsApp",
+     "sub": "Team yoga programs",
+     "voice": [
+      "Message Sunrise Yoga Studio on WhatsApp."
+     ]
+    }
+   ],
+   "claims": [
+    "Certified yoga teachers",
+    "Classes online or in person",
+    "Programs for teams and schools"
+   ],
+   "image": {
+    "photo": "sample-group.jpg",
+    "crop": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "fcrop": [
+     0,
+     0.1,
+     1,
+     0.7
+    ],
+    "head": "Stretch breaks that work",
+    "sub": "Desk-friendly yoga for the workday, planned for your team.",
+    "cta": "Ask about a team program",
+    "tag": "Certified yoga teachers  |  Sample city",
+    "primary": "Desk-friendly yoga for the workday, planned for your team.",
+    "headline": "Stretch breaks that work",
+    "desc": "Team yoga programs."
+   }
+  },
+  {
+   "id": "C",
+   "name": "example-ad-C-schools-EN",
+   "status": "approved-script",
+   "language": "en",
+   "voice": "af_heart",
+   "lang": "en-us",
+   "speed": 1.0,
+   "seed": 13,
+   "scenes": [
+    {
+     "type": "hook",
+     "photo": "sample-school.jpg",
+     "pos": "50% 40%",
+     "kick": "Yoga for schools",
+     "b1": "and",
+     "b2": "Students?",
+     "voice": [
+      "Yoga for schools and their students."
+     ]
+    },
+    {
+     "type": "circle",
+     "photo": "sample-school.jpg",
+     "pos": "50% 50%",
+     "kick": "Programs for",
+     "big": "Schools",
+     "tail": "and their teachers.",
+     "voice": [
+      "Programs for schools, students and teachers.",
+      "From morning assembly to after school clubs."
+     ]
+    },
+    {
+     "type": "phone",
+     "lines": [
+      "Built on {service,}",
+      "patience and care."
+     ],
+     "page": "schools-page.png",
+     "scroll": [
+      -1038,
+      -1938
+     ],
+     "voice": [
+      "Built on service, patience and care, by certified teachers."
+     ]
+    },
+    {
+     "type": "pills",
+     "photo": "sample-school.jpg",
+     "items": [
+      "Certified yoga teachers",
+      "Small group sessions",
+      "Beginners welcome"
+     ],
+     "voice": []
+    },
+    {
+     "type": "end",
+     "big1": "Message us on",
+     "big2": "WhatsApp",
+     "h2": "to know more.",
+     "button": "Message us on WhatsApp",
+     "sub": "School yoga programs",
+     "voice": [
+      "Message us on WhatsApp to know more."
+     ]
+    }
+   ],
+   "claims": [
+    "Certified yoga teachers",
+    "Small group sessions",
+    "Beginners welcome",
+    "Programs for teams and schools"
+   ],
+   "image": {
+    "photo": "sample-school.jpg",
+    "crop": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "fcrop": [
+     0,
+     0.1,
+     1,
+     0.7
+    ],
+    "head": "Calm, focused classrooms",
+    "sub": "Yoga programs for schools, students and teachers.",
+    "cta": "Ask about a school program",
+    "tag": "Certified yoga teachers  |  Sample city",
+    "primary": "Yoga programs for schools, students and teachers.",
+    "headline": "Calm, focused classrooms",
+    "desc": "School yoga programs."
+   }
+  },
+  {
+   "id": "CH",
+   "name": "example-ad-C-schools-Hinglish",
+   "status": "approved-script",
+   "language": "hi",
+   "voice": "hf_alpha",
+   "lang": "hi",
+   "speed": 1.0,
+   "seed": 13,
+   "scenes": [
+    {
+     "type": "hook",
+     "photo": "sample-school.jpg",
+     "pos": "50% 40%",
+     "kick": "Schools aur students ke liye",
+     "b1": "Yoga?",
+     "b2": "",
+     "voice": [
+      "स्कूलों और विद्यार्थियों के लिए योग।"
+     ]
+    },
+    {
+     "type": "circle",
+     "photo": "sample-school.jpg",
+     "pos": "50% 50%",
+     "kick": "Schools aur teachers ke liye",
+     "big": "Programs",
+     "tail": "",
+     "voice": [
+      "स्कूलों और शिक्षकों के लिए प्रोग्राम।",
+      "सुबह की सभा से लेकर स्कूल के बाद तक।"
+     ]
+    },
+    {
+     "type": "phone",
+     "lines": [
+      "{Seva,} dhairya aur",
+      "care par bana."
+     ],
+     "page": "schools-page.png",
+     "scroll": [
+      -1038,
+      -1938
+     ],
+     "voice": [
+      "सेवा, धैर्य और देखभाल पर आधारित।"
+     ]
+    },
+    {
+     "type": "pills",
+     "photo": "sample-school.jpg",
+     "items": [
+      "Certified yoga teachers",
+      "Small group sessions",
+      "Beginners ka swagat hai"
+     ],
+     "voice": []
+    },
+    {
+     "type": "end",
+     "big1": "Jaanne ke liye",
+     "big2": "WhatsApp",
+     "h2": "karein.",
+     "sub": "School yoga programs",
+     "button": "WhatsApp par message karein",
+     "voice": [
+      "जानने के लिए हमें व्हाट्सऐप करें।"
+     ]
+    }
+   ],
+   "claims": [
+    "Certified yoga teachers",
+    "Small group sessions",
+    "Beginners welcome",
+    "Programs for teams and schools"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "example-ad-D-teacher-training",
+   "status": "approved-script",
+   "language": "en",
+   "voice": "af_bella",
+   "lang": "en-us",
+   "speed": 1.0,
+   "seed": 14,
+   "scenes": [
+    {
+     "type": "hook",
+     "photo": "sample-teacher.jpg",
+     "pos": "50% 40%",
+     "kick": "Thinking of becoming a",
+     "b1": "Yoga",
+     "b2": "Teacher?",
+     "voice": [
+      "Thinking of becoming a yoga teacher?"
+     ]
+    },
+    {
+     "type": "circle",
+     "photo": "sample-teacher.jpg",
+     "pos": "50% 35%",
+     "kick": "",
+     "big": "Teacher",
+     "tail": "training course.",
+     "voice": [
+      "Start with a teacher training course at Sunrise Yoga Studio."
+     ]
+    },
+    {
+     "type": "phone",
+     "lines": [
+      "Practice, anatomy,",
+      "and {teaching} skills."
+     ],
+     "page": "training-page.png",
+     "scroll": [
+      -1038,
+      -1938
+     ],
+     "voice": [
+      "Practice, anatomy and teaching skills, step by step."
+     ]
+    },
+    {
+     "type": "pills",
+     "photo": "sample-group.jpg",
+     "items": [
+      "Certified yoga teachers",
+      "Beginners welcome",
+      "Ask about the next dates"
+     ],
+     "voice": [
+      "Taught by certified yoga teachers. Beginners are welcome."
+     ]
+    },
+    {
+     "type": "end",
+     "big1": "Message us on",
+     "big2": "WhatsApp",
+     "h2": "to know more.",
+     "button": "Message us on WhatsApp",
+     "sub": "Yoga teacher training",
+     "voice": [
+      "Message us on WhatsApp to know more."
+     ]
+    }
+   ],
+   "claims": [
+    "Certified yoga teachers",
+    "Beginners welcome",
+    "Teacher training course"
+   ],
+   "image": {
+    "photo": "sample-teacher.jpg",
+    "crop": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "fcrop": [
+     0,
+     0.1,
+     1,
+     0.7
+    ],
+    "head": "Learn to teach yoga",
+    "sub": "Teacher training: practice, anatomy and teaching skills.",
+    "cta": "Ask about dates",
+    "tag": "Certified yoga teachers  |  Sample city",
+    "primary": "Teacher training: practice, anatomy and teaching skills.",
+    "headline": "Learn to teach yoga",
+    "desc": "Yoga teacher training."
+   }
+  }
+ ]
+}

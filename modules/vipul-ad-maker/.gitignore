@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+clients/*/run/
+vendor/
+tts/models/
+node_modules/
+.env

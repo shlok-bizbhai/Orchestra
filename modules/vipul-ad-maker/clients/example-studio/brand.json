@@ -1,0 +1,42 @@
+{
+ "name": "Sunrise Yoga Studio",
+ "initial": "S",
+ "phone": "+91 00000 00000",
+ "website": "example.com",
+ "colors": {
+  "teal": "#0e3b43",
+  "teal2": "#17606b",
+  "saffron": "#ff8a1f",
+  "coral": "#f2542d",
+  "sun": "#ffc94d",
+  "cream": "#fff4e6",
+  "green": "#25d366"
+ },
+ "photos_dir": "assets",
+ "logo_src": "assets/logo.png",
+ "logo_white": "assets/logo-white.png",
+ "logo_teal": "assets/logo-teal.png",
+ "font_black": "C:/Windows/Fonts/seguibl.ttf",
+ "phone_pages": {
+  "programs-page.png": "assets/programs-page.png",
+  "schools-page.png": "assets/schools-page.png",
+  "training-page.png": "assets/training-page.png"
+ },
+ "image_colors": {
+  "terra": [
+   199,
+   90,
+   50
+  ],
+  "deep": [
+   75,
+   45,
+   34
+  ],
+  "ivory": [
+   251,
+   245,
+   236
+  ]
+ }
+}

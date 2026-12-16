@@ -1,0 +1,23 @@
+{
+ "note": "Fictional example business. Every claim and photo here is made up for testing the pipeline.",
+ "claims": [
+  "Certified yoga teachers",
+  "Classes online or in person",
+  "Small group sessions",
+  "Beginners welcome",
+  "Programs for teams and schools",
+  "Teacher training course"
+ ],
+ "approved_text": [
+  "Programs built around your team",
+  "Beginners ka swagat hai",
+  "Ask about the next dates",
+  "Certified yoga teachers  |  Sample city"
+ ],
+ "photos": [
+  "sample-group.jpg",
+  "sample-school.jpg",
+  "sample-teacher.jpg",
+  "sample-team.jpg"
+ ]
+}
