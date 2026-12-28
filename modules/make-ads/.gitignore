@@ -1,0 +1,9 @@
+# Keys, client data and output stay on your own computer
+.env
+clients/
+ads/
+.venv/
+.venv-voice/
+.claude/skills/make-ads/bin/
+__pycache__/
+.cache/

@@ -1,0 +1,6 @@
+playwright
+imageio-ffmpeg
+edge-tts
+numpy
+pillow
+pypdfium2

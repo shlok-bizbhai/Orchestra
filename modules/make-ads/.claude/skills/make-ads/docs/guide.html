@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BizBhAI Make Ads Guide</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Make Ads Guide</h1>
+<p class="sub">From a client's files to live Meta and Google campaigns | Updated 23 November 2026</p>
+<p class="aud">For everyone on the BizBhAI team. No technical knowledge needed. For the exact launch commands, see the companion "Launch Checklist".</p>
+
+<h2>The whole flow</h2>
+<p>Claude does the blue steps. A person does the orange ones. Nothing reaches Meta or Google, and no money is spent, until a person has approved it and asked for it.</p>
+<div class="flow">
+  <div class="box person"><b>1. Client files</b>Intake and Discovery in a client folder</div><div class="arrow">&rarr;</div>
+  <div class="box claude"><b>2. /make-ads</b>Reads the files and website; makes ads, copy and plans</div><div class="arrow">&rarr;</div>
+  <div class="box person"><b>3. Approval</b>Show the client; record approval</div><div class="arrow">&rarr;</div>
+  <div class="box person"><b>4. Access</b>Client links Meta and Google to BizBhAI</div><div class="arrow">&rarr;</div>
+  <div class="box claude"><b>5. Create</b>Built in Meta and Google, paused, spends nothing</div><div class="arrow">&rarr;</div>
+  <div class="box money"><b>6. Go live</b>Platforms review, then ads run on the planned dates</div>
+</div>
+<div class="legend">Done by:<span class="claude"></span>Claude, when asked<span class="person"></span>A person<span class="money"></span>Spends the client's money</div>
+<div class="callout"><b>Permission is already given.</b> Every BizBhAI client has agreed that BizBhAI may use their business name, branding, logo and website content to grow their business through ads. Nobody needs to ask the owner about it, and it never appears on the owner's list.</div>
+
+<span class="part">PART 1</span>
+<h2>Making the ads</h2>
+<div class="step"><div class="n">1</div><div class="body"><span class="t">Make a folder for the client</span><span class="tag person">Developer</span>
+<p>Inside <code>clients</code>, create a folder named after the client: lowercase letters and dashes, no spaces. For example <code>maharani-jewellers</code>.</p></div></div>
+<div class="step"><div class="n">2</div><div class="body"><span class="t">Add the client's files</span><span class="tag person">Developer</span>
+<pre>clients/maharani-jewellers/
+├── intake.pdf        needed (it names the client's website)
+├── discovery.pdf     optional, made separately
+└── images/           optional: the workflow fills it from the website
+    ├── logo.png      optional: only to use a specific logo file
+    └── photo.jpg     optional: extra photos, used first</pre>
+<p>Photos, the logo and brand colours are taken from the client's own website automatically.</p></div></div>
+<div class="step"><div class="n">3</div><div class="body"><span class="t">Run the command</span><span class="tag claude">Claude</span>
+<p>Open the project folder in Claude Code and type the line below. The name must match the folder exactly. Allow several minutes.</p>
+<pre>/make-ads maharani-jewellers</pre></div></div>
+<div class="step"><div class="n">4</div><div class="body"><span class="t">Review the ads and campaign plans</span><span class="tag person">Developer</span>
+<p>Double-click <code>ads/index.html</code> to see every ad with its copy, script, the proposed campaigns and what the owner must confirm.</p></div></div>
+
+<h2 class="pb">What to provide</h2>
+<table>
+<tr><th style="width:20%">File</th><th style="width:13%">Needed?</th><th>Why it matters</th></tr>
+<tr><td>Business Intake</td><td>Yes</td><td>Owner-confirmed facts, tone, language, customers, goals, phone and the client's website address.</td></tr>
+<tr><td>AI Discovery</td><td>Optional</td><td>Competitors, customer questions and reviews. It shapes the ad ideas and the claims the ads may not make. Made separately first.</td></tr>
+<tr><td>Client's website</td><td>Automatic</td><td>Visited on every run for product photos, the logo and brand colours. It is also where website ads send people (for example the catalogue).</td></tr>
+<tr><td>Photos</td><td>Optional</td><td>Extras the website lacks, used first. Small photos are sharpened with AI; 1500 px or more looks best.</td></tr>
+<tr><td>Logo</td><td>Optional</td><td>Taken from the intake or website automatically. A dark logo sits on a small white plate so it stays readable.</td></tr>
+</table>
+
+<h2>What you get</h2>
+<ul>
+<li>At least three ad ideas per client, plus product showcase ads for businesses that sell products.</li>
+<li>Each ad: a square image, a vertical image, and a 13 to 18-second vertical video (60 fps) with a <b>natural Hinglish voiceover</b> (Swara) and gentle music. In the <b>click layout</b> used for product ads, each piece fills the screen width and dissolves into the next with a slow zoom, sparkles twinkle on its shiny spots, a warm light sweep crosses it, and the end card names the brand.</li>
+<li>Meta copy in English and Hinglish, the video script, and YouTube titles.</li>
+<li><b>A Meta campaign plan</b> (<code>7_campaign.json</code>): goal, budget, dates, area and ages. The area is either a circle around the shop (<code>radius_km</code>) or whole countries (<code>"countries": ["IN"]</code> for all of India). One plan can hold several Meta campaigns, for example Reels that send people to the website plus a WhatsApp ad.</li>
+<li><b>A Google plan</b> (<code>9_google.json</code>): Search ads with keywords, and the same vertical videos as YouTube Shorts.</li>
+</ul>
+
+<h3>Where each ad sends people</h3>
+<table>
+<tr><th style="width:22%">Goal</th><th style="width:28%">Button</th><th>Use it when</th></tr>
+<tr><td><b>Website</b></td><td>Shop now &rarr; the website</td><td>The client wants people to see the catalogue. Videos end on "See the catalogue" and the web address.</td></tr>
+<tr><td><b>WhatsApp</b></td><td>Send WhatsApp message</td><td>The client sells through chat. Needs a WhatsApp Business number linked to the Facebook Page.</td></tr>
+<tr><td><b>Calls</b></td><td>Call now</td><td>The client wants phone calls, for example a showroom.</td></tr>
+</table>
+
+<h3>What happens when you run it</h3>
+<table>
+<tr><th style="width:5%">#</th><th style="width:20%">Step</th><th>What it does</th></tr>
+<tr><td>0</td><td>Website</td><td>Collects product photos, the logo and brand colours from the client's website.</td></tr>
+<tr><td>1</td><td>Brief</td><td>Reads the files and lists which claims the ads may and may not make.</td></tr>
+<tr><td>2</td><td>Ad ideas</td><td>Picks at least 3 reasons to buy, each for a specific audience, plus showcase ads.</td></tr>
+<tr><td>3</td><td>Scripts and copy</td><td>Writes the copy and video scripts.</td></tr>
+<tr><td>4</td><td>Creative plan</td><td>Chooses layout, colours and which photo suits each ad.</td></tr>
+<tr><td>5</td><td>Compliance check</td><td>Compares every line with the client's files; lists what the owner must confirm.</td></tr>
+<tr><td>6</td><td>Production</td><td>Makes the images and videos with the voiceover; stops if a banned claim got through.</td></tr>
+<tr><td>7</td><td>Campaign plans</td><td>Proposes the Meta campaigns and the Google plan, and creates a blank approval form.</td></tr>
+<tr><td>8</td><td>Dry runs</td><td>Checks what is still missing for Meta and Google. Sends nothing.</td></tr>
+</table>
+
+<h2>Example: one client's finished ads</h2>
+<p>From Bespoke Jewellery, made by one <code>/make-ads</code> run. Photos, logo and colours all came from its website; the photos were small, so the workflow sharpened them with AI. Every ad carries the DRAFT banner until the owner approves.</p>
+<h3>A photo video, frame by frame</h3>
+<div class="frames">
+<figure><img src="img/frame1.jpg"><figcaption><b>1 Hook</b>Big caption pops in; the piece fills the width</figcaption></figure>
+<figure><img src="img/frame2.jpg"><figcaption><b>2 Dissolve</b>The next piece fades in with a slow zoom</figcaption></figure>
+<figure><img src="img/frame3.jpg"><figcaption><b>3 Sparkle</b>Glints twinkle on the shiny spots</figcaption></figure>
+<figure><img src="img/frame4.jpg"><figcaption><b>4 Next piece</b>A warm light sweep crosses it</figcaption></figure>
+<figure><img src="img/frame5.jpg"><figcaption><b>5 End card</b>Brand line, logo and a shimmering button</figcaption></figure>
+</div>
+<p class="small">Each beat has a short Hinglish line that the voiceover reads. This ad's goal is the website, so it ends on "Poora catalogue dekhiye, Bespoke Jewellery par" with a globe button. A WhatsApp ad ends on a chat button instead.</p>
+<h3>The still images</h3>
+<div class="stills">
+<figure><img src="img/s1.jpg" style="width:205px">Square, for the feed: a chat-style WhatsApp ad</figure>
+<figure><img src="img/s2.jpg" style="width:118px">Vertical, Stories and Reels</figure>
+<figure><img src="img/s3.jpg" style="width:118px">Vertical: a product showcase</figure>
+</div>
+
+<h2>Where everything is saved</h2>
+<pre>clients/maharani-jewellers/          INPUTS
+├── intake.pdf, discovery.pdf
+├── images/                          website photos and logo, added by the workflow
+├── meta.json                        client's Meta account details
+└── google.json                      client's Google Ads details
+ads/maharani-jewellers/              WORKFLOW OUTPUT
+├── images/, videos/                 draft ads with the DRAFT banner
+├── final/                           approved ads without the banner
+├── 1_brief.json ... 5_compliance.json   working files
+├── 7_campaign.json                  Meta plan (main campaign + extra_campaigns)
+├── 9_google.json                    Google plan (Search + YouTube Shorts)
+├── approval.json                    filled in by the developer after approval
+├── 8_meta_preview*.json, 9_google_preview.json   exactly what would be sent
+└── 8_meta_ids*.json, 9_google_ids.json           what was built, and changes</pre>
+
+<span class="part pb">PART 2</span>
+<h2>Launching on Meta (Instagram, Facebook, WhatsApp)</h2>
+<h3>One-time setup for BizBhAI</h3>
+<ol>
+<li><b>Business portfolio</b> at business.facebook.com. Complete business verification if Meta asks.</li>
+<li><b>Developer app</b> at developers.facebook.com: a Business app with the Marketing API.</li>
+<li><b>System user</b> in Business Settings. It keeps working if a team member leaves.</li>
+<li><b>Access token</b> for the system user with <code>ads_management</code>, <code>pages_manage_ads</code>, <code>pages_read_engagement</code>, <code>pages_show_list</code>.</li>
+<li><b>Save it</b> in the empty <code>META_ACCESS_TOKEN=</code> line of the <code>.env</code> file. Never paste it into a chat or email.</li>
+</ol>
+<h3>What each client must do</h3>
+<ol>
+<li>Give BizBhAI partner access to their ad account (manage campaigns) and Facebook Page (create ads).</li>
+<li>Add a payment method to their ad account, in INR. Ads are paid from the client's account, never BizBhAI's.</li>
+<li>For WhatsApp ads: link their WhatsApp Business number to the Facebook Page.</li>
+</ol>
+<h3>The client's details: meta.json</h3>
+<table>
+<tr><th style="width:26%">Field</th><th>Where to find it</th></tr>
+<tr><td><code>ad_account_id</code></td><td>Ads Manager: the number after <code>act=</code> in the address bar.</td></tr>
+<tr><td><code>page_id</code></td><td>The Facebook Page, under About &rarr; Page transparency.</td></tr>
+<tr><td><code>instagram_user_id</code></td><td>Optional: the ads then run under the client's own Instagram name.</td></tr>
+<tr><td><code>whatsapp_number</code></td><td>Needed when any campaign is a WhatsApp campaign.</td></tr>
+<tr><td><code>latitude</code>, <code>longitude</code></td><td>Only for a circle around the shop (<code>radius_km</code>); not needed when the plan targets whole countries. Right-click the location in Google Maps; the first item is the coordinates.</td></tr>
+</table>
+<div class="callout blue"><b>One budget, every Meta app.</b> A Meta campaign's daily budget is spread automatically across Instagram, Facebook, Messenger and WhatsApp Status, towards whatever gets results. Several campaigns (for example Reels to the website + a WhatsApp ad) are created, launched and checked together with one command; <code>approval.json</code> holds their <b>total</b> daily budget.</div>
+
+<span class="part pb">PART 3</span>
+<h2>Launching on Google (Search and YouTube Shorts)</h2>
+<h3>One-time setup for BizBhAI</h3>
+<ol>
+<li><b>Manager account (MCC)</b> at ads.google.com/home/tools/manager-accounts. Its ID goes in <code>GOOGLE_ADS_LOGIN_CUSTOMER_ID</code>.</li>
+<li><b>Developer token</b>: in the manager account, Admin &rarr; API Center. Put it in <code>GOOGLE_ADS_DEVELOPER_TOKEN</code> and apply for <b>Basic access</b>; Google approves it in a few days.</li>
+<li><b>Login client</b>: Google Cloud Console &rarr; new project &rarr; enable <b>Google Ads API</b> and <b>YouTube Data API v3</b> &rarr; Credentials &rarr; OAuth client ID, type <i>Desktop app</i>. Put the ID and secret in <code>GOOGLE_ADS_CLIENT_ID</code> and <code>GOOGLE_ADS_CLIENT_SECRET</code>.</li>
+<li><b>Log in once</b>: tell Claude "Log in to Google Ads". A browser login fills in <code>GOOGLE_ADS_REFRESH_TOKEN</code> by itself.</li>
+</ol>
+<p class="small">All of these lines are already in <code>.env</code>, empty, each with a note on where to get it.</p>
+<h3>What each client must do</h3>
+<ol>
+<li>Accept BizBhAI's manager-account link request in their Google Ads account.</li>
+<li>Add a payment method in their Google Ads account. Google bills the client directly.</li>
+<li>For YouTube Shorts: let BizBhAI log in to their YouTube channel once ("Log in to YouTube for &lt;client&gt;") so the videos upload themselves as Unlisted.</li>
+</ol>
+<h3>The client's details: google.json</h3>
+<table>
+<tr><th style="width:26%">Field</th><th>Where to find it</th></tr>
+<tr><td><code>customer_id</code></td><td>Top right of the client's Google Ads screen, like 123-456-7890.</td></tr>
+<tr><td><code>latitude</code>, <code>longitude</code></td><td>The same as in meta.json (only for a circle around the shop).</td></tr>
+</table>
+<div class="callout blue"><b>What runs on Google.</b> <b>Search ads</b>: text ads at the top of Google when someone searches, for example "bridal jewellery Karol Bagh", with a call button. <b>YouTube Shorts</b>: the same vertical videos as the Reels, shown between Shorts and in the YouTube feed, with a "Shop now" button to the website. Both campaigns are built paused by one command.</div>
+
+<h2 class="pb">From approval to live ads</h2>
+<div class="step"><div class="n">1</div><div class="body"><span class="t">Show the client and get approval</span><span class="tag person">Developer</span>
+<p>Go through the review page: the ads, budgets, dates and area, and every item they must confirm. Keep proof of approval, such as an email or WhatsApp message.</p></div></div>
+<div class="step"><div class="n">2</div><div class="body"><span class="t">Fill in approval.json</span><span class="tag person">Developer</span>
+<pre>"approved": true,
+"approved_by": "Rajesh Kumar (owner), via call",
+"approved_on": "2026-11-24",
+"owner_confirmations": { ...set each one to true... },
+"approved_ads": [ ...the ad names switched on in 7_campaign.json... ],
+"daily_budget_inr": 500,      <span class="c">total Meta budget across all Meta campaigns</span>
+"start_date": "2026-11-30",
+"end_date": "2026-12-06"</pre>
+<p>Set a confirmation to true only when the owner actually confirmed it. Claude never fills this in.</p></div></div>
+<div class="step"><div class="n">3</div><div class="body"><span class="t">Build everything, paused</span><span class="tag claude">Claude</span>
+<div class="say"><b>Say:</b> "Create the Meta and Google campaigns for maharani-jewellers"</div>
+<p>Claude makes the final ads without the DRAFT banner, uploads them from this computer, uploads the Shorts to YouTube, and builds every campaign paused. Nothing is spent. If the connection drops, ask again: it carries on without duplicates.</p></div></div>
+<div class="step"><div class="n">4</div><div class="body"><span class="t">Check them in Ads Manager and Google Ads</span><span class="tag person">Developer</span>
+<p>Claude gives the links. Check ads, budgets, dates and audience before going live.</p></div></div>
+<div class="step"><div class="n">5</div><div class="body"><span class="t">Go live</span><span class="tag money">Spends money</span>
+<div class="say"><b>Say:</b> "Go live on Meta and Google for maharani-jewellers"</div>
+<p>Claude confirms the client, budgets and dates first. Meta and Google review each ad, usually within a day; then the ads start and stop on the planned dates by themselves.</p></div></div>
+<div class="step"><div class="n">6</div><div class="body"><span class="t">Track results</span><span class="tag person">Developer</span>
+<div class="say"><b>Say:</b> "What's the Meta and Google status for maharani-jewellers?"</div>
+<p>Shows each ad's review result and warns if the platforms and the files disagree. Judge after 7 days with "How to judge" on the review page: click-through rate, cost per website visit, cost per WhatsApp chat.</p></div></div>
+
+<h2>Changing the budget or dates (Meta)</h2>
+<ol>
+<li>Get the client's approval for the new figures.</li>
+<li>Change the budget or dates in <b>both</b> <code>7_campaign.json</code> and <code>approval.json</code>, in rupees.</li>
+<li>Say "Update the Meta budget for maharani-jewellers". Claude shows the change (for example Rs 500 &rarr; 700 a day and the new maximum spend) and changes nothing yet.</li>
+<li>Confirm, and Claude applies it. Google budgets are changed in Google Ads for now.</li>
+</ol>
+
+<h2 class="pb">Built-in safety checks</h2>
+<ul>
+<li><code>/make-ads</code> sends nothing to Meta or Google. Building and going live each need a separate request.</li>
+<li>Claude refuses to build if <code>approval.json</code> isn't complete, or its budget, dates or ads differ from the plan.</li>
+<li>Ads without the DRAFT banner can only be made for an approved client; Meta and Google only ever get those.</li>
+<li>Every ad and Google text is checked against the brief's banned claims and the platforms' length limits.</li>
+<li>Fictional demo clients can never be launched.</li>
+<li>Google can check the exact requests first with nothing created ("validate").</li>
+<li>Tokens are never shown or saved anywhere except <code>.env</code>.</li>
+</ul>
+
+<h2>Making changes to the ads</h2>
+<p>Just tell Claude Code what you want, for example:</p>
+<div class="say">"Make the bridal ad's headline shorter for maharani-jewellers"</div>
+<div class="say">"Maharani has a new website link, change it everywhere and redo the ads"</div>
+<div class="say">"Make the WhatsApp ad send people to the website instead"</div>
+<p>Changed ads need the client's approval again before launch.</p>
+
+<h2>If something goes wrong</h2>
+<table>
+<tr><th style="width:38%">Message</th><th>What to do</th></tr>
+<tr><td>Stopped: banned terms found</td><td>An ad makes a claim the client hasn't confirmed. Ask Claude to fix it, or get the owner to confirm it.</td></tr>
+<tr><td>approval.json: not approved / does not match</td><td>Get the client's approval and fill in approval.json so it matches the plan (Meta budget = total of all Meta campaigns).</td></tr>
+<tr><td>meta.json / google.json: fill in ...</td><td>Add the client's details, as in Parts 2 and 3.</td></tr>
+<tr><td>.env: ... is empty</td><td>Fill in that line of <code>.env</code> (one-time setup).</td></tr>
+<tr><td>final/videos/... not found</td><td>Make the approved final ads first: "Make the final ads for maharani-jewellers".</td></tr>
+<tr><td>videos are not on YouTube yet</td><td>Run the YouTube login for the client, or upload the videos as Unlisted and give Claude their links.</td></tr>
+<tr><td>Meta refused ... / Google refused ...</td><td>The platform's own message follows. Nothing is spent while paused. Share it with the developer who set up the accounts.</td></tr>
+<tr><td>line is ... but only ... is free; shorten it</td><td>A voiceover line is too long for its scene. Ask Claude to shorten it.</td></tr>
+</table>
+
+<h2>Setting up a new computer (Windows)</h2>
+<ol>
+<li>Install Python, Google Chrome and Claude Code.</li>
+<li>Copy the <code>.claude</code> folder into a new project folder. Do not copy <code>.venv</code>, <code>.env</code> or other clients' folders.</li>
+<li>Create <code>.env</code> with the Meta and Google lines if this computer will launch campaigns.</li>
+<li>Open the folder in Claude Code and run <code>/make-ads</code> as normal. The first run installs the rest.</li>
+</ol>
+</body></html>

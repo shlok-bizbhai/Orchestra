@@ -1,0 +1,866 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  BizBhAI ad template. Style follows the BizBhAI reference ads (recorded in STYLE.md):
+  dark base with soft glows, small logo, short two-line captions that blur between beats,
+  one hero (device or card) that builds up step by step, and a glowing pill CTA on the end card.
+  Photo videos use the photo moves of the Dhriti Yog reference pack: a full-screen opening photo,
+  then a white-ringed circle and an accent-bordered card, with a diagonal sweep between shapes.
+  See STYLE.md beside this file.
+-->
+<style>
+  @font-face { font-family: "Outfit"; src: url("fonts/Outfit.ttf") format("truetype"); font-weight: 100 900; }
+  @font-face { font-family: "Bodoni"; src: url("fonts/BodoniModa.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
+  @font-face { font-family: "Bodoni"; src: url("fonts/BodoniModa.ttf") format("truetype"); font-weight: 400 900; font-style: italic; }
+  @font-face { font-family: "Corm"; src: url("fonts/Cormorant.ttf") format("truetype"); font-weight: 300 700; }
+  @font-face { font-family: "Brico"; src: url("fonts/Bricolage.ttf") format("truetype"); font-weight: 200 800; }
+  /* ---------- Themes (4_creative.json "themes"; each ad is rendered once per theme) ----------
+     editorial: ivory, magazine-like, serif type, the piece in a gold-outlined arch.
+     cinematic: black, the piece full screen as a macro close-up with a rich grade, film grain, a gold frame.
+     pop: brand magenta with a marigold disc, huge bold type, a tilted white-bordered card and a sticker.
+     All three use the Didone wordmark ("logo 1"). */
+  #stage.t-editorial { --base:#f6efe4; --ink:#3d0f22; --accent:#b4832f; --accent2:#b4832f; --muted:#8a6f63; --card:#efe5d6;
+                       --cta_ink:#f6efe4; --logo_ink:#3d0f22; --logo_acc:#b4832f; }
+  #stage.t-cinematic { --base:#000; --ink:#fff; --accent:#e8c37a; --accent2:#f3dca8; --muted:#c9b9a0; --card:#111;
+                       --cta_ink:#f3dca8; --logo_ink:#f3dca8; --logo_acc:#e8c37a; }
+  #stage.t-pop { --base:#c2185b; --ink:#fff; --accent:#ffd166; --accent2:#ffd166; --muted:#ffd9e6; --card:#a3134c;
+                 --cta_ink:#fff; --logo_ink:#fff; --logo_acc:#ffd166; }
+  #stage[class*="t-"] .glow, #stage[class*="t-"] .dot { display: none; }
+  #stage[class*="t-"] .headline em, #stage[class*="t-"] .check em { background: none; -webkit-background-clip: border-box;
+                       background-clip: border-box; color: var(--accent); }
+  #stage[class*="t-"] .headline, #stage[class*="t-"] .checks { color: var(--ink); }
+  #stage.t-editorial .headline, #stage.t-cinematic .headline { font-family: "Bodoni", serif; font-weight: 400; letter-spacing: -.01em; line-height: 1.05; filter: none; }
+  #stage.t-editorial .headline em, #stage.t-cinematic .headline em { font-style: italic; }
+  #stage.t-cinematic .headline { font-weight: 500; text-shadow: 0 4px 30px rgba(0,0,0,.75); }
+  #stage.t-pop .headline { font-family: "Brico", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; line-height: .92; filter: none; }
+  #stage.t-pop .cap { align-items: flex-start; text-align: left; }
+  .t-editorial .cta { background: var(--ink); color: #f6efe4; border-radius: 0; text-transform: uppercase; letter-spacing: .16em;
+                      box-shadow: 0 14px 34px rgba(61,15,34,.25); }
+  .t-cinematic .cta { background: transparent; color: #f3dca8; border: 2px solid #e8c37a; border-radius: 0; text-transform: uppercase;
+                      letter-spacing: .18em; box-shadow: 0 0 40px rgba(232,195,122,.18); }
+  .t-pop .cta { background: #1b0910; color: #fff; font-family: "Brico", sans-serif; font-weight: 700; box-shadow: 0 16px 40px rgba(60,0,20,.4); }
+  .t-editorial .photo-card { border-radius: 50% 50% 24px 24px / 36% 36% 24px 24px; }
+  .t-pop .photo-card { border: 12px solid #fff; transform: rotate(-3deg); }
+  /* Logo 1: the Didone wordmark, drawn in type so it takes each theme's colours. */
+  .dd { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; color: var(--logo_ink, var(--ink)); }
+  .dd b { position: relative; font: 500 .62em "Bodoni", serif; letter-spacing: .16em; margin-right: -.16em; }
+  .dd i { display: flex; align-items: center; gap: .6em; font: 500 .2em "Corm", serif; font-style: normal; letter-spacing: .55em;
+          margin-right: -.55em; margin-top: .55em; color: var(--logo_acc, var(--accent)); }
+  .dd i::before, .dd i::after { content: ""; width: 2.4em; height: 1px; background: currentColor; opacity: .7; }
+  .dd i::after { margin-left: -.55em; }
+  .ddspark { position: absolute; width: .34em; height: .34em; right: 1.12em; top: -.24em; fill: var(--logo_acc, var(--accent)); }
+  /* Theme photo frames and extras (video) */
+  .kfg.k-editorial, .kfg.k-cinematic, .kfg.k-pop { -webkit-mask-image: none; mask-image: none; }
+  .kfg.k-editorial { border-radius: 420px 420px 28px 28px; outline: 2px solid #c9a35a; outline-offset: 18px;
+                     box-shadow: 0 40px 80px rgba(61,15,34,.28); overflow: hidden; }
+  .kfg.k-cinematic img { filter: contrast(1.2) saturate(1.28) brightness(.93); }
+  .kfg.k-pop { border-radius: 56px; border: 14px solid #fff; box-shadow: 0 34px 80px rgba(60,0,20,.5); overflow: hidden; }
+  .eyebrow-t { position: absolute; left: 0; right: 0; z-index: 8; text-align: center; font: 600 26px "Outfit"; letter-spacing: .42em;
+               margin-right: -.42em; color: var(--accent); }
+  .cvig { position: absolute; inset: 0; z-index: 5; pointer-events: none;
+          background: radial-gradient(ellipse 80% 62% at 50% 46%, transparent 42%, rgba(0,0,0,.82) 100%),
+                      linear-gradient(180deg, rgba(0,0,0,.7) 0%, transparent 22%, transparent 52%, rgba(0,0,0,.9) 76%, #000 100%); }
+  .cgrain { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: .1; mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .cframe { position: absolute; inset: 40px; z-index: 7; pointer-events: none; border: 1.5px solid rgba(232,195,122,.55); }
+  .pblob { position: absolute; z-index: 1; border-radius: 50%; background: #f4a300; }
+  .psticker { position: absolute; z-index: 9; width: 250px; height: 250px; border-radius: 50%; background: #fff; color: #c2185b;
+              display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px;
+              font: 800 38px/1.02 "Brico", sans-serif; box-shadow: 0 16px 40px rgba(60,0,20,.35); }
+  :root { --base:#0b1020; --glow:#1f6bff; --glow2:#1aa6b7; --glow3:#5b3fa8; --ink:#f4f6fb;
+          --accent:#3b8cff; --accent2:#36c6e0; --muted:#8b93a7; --card:#131a2c; --cta_ink:#ffffff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--base); }
+  body { font-family: "Outfit", "Segoe UI", "Nirmala UI", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: var(--base); }
+  .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+  .dot { position: absolute; border-radius: 50%; background: #fff; }
+  #banner { position: absolute; z-index: 30; border: 1.5px solid color-mix(in srgb, var(--muted) 45%, transparent);
+            color: color-mix(in srgb, var(--muted) 85%, white); border-radius: 99px; font-weight: 600;
+            letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  .brand { display: flex; justify-content: center; align-items: center; gap: .3em; white-space: nowrap; }
+  .brand img { display: block; height: 100%; width: auto; }
+  .wordmark { font-weight: 700; letter-spacing: -.01em; line-height: 1; }
+  .wordmark em { font-style: normal; color: var(--accent); }
+  .lockup { display: inline-flex; align-items: center; line-height: 1; white-space: nowrap; }
+  .mono { flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;
+          color: var(--cta_ink); background: linear-gradient(135deg, var(--accent), var(--accent2));
+          box-shadow: 0 0 .5em color-mix(in srgb, var(--accent) 45%, transparent), inset 0 2px 0 rgba(255,255,255,.35); }
+  .logo-slot { flex: none; display: flex; align-items: center; height: 100%; }
+  .logo-img { display: block; height: 100%; width: auto; object-fit: contain;
+              filter: drop-shadow(0 0 .35em color-mix(in srgb, var(--accent) 40%, transparent)); }
+  /* A logo too dark for the ad background sits on a small light plate, so it stays readable. */
+  .logo-slot.plate { box-sizing: border-box; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+  .logo-slot.plate .logo-img { filter: none; }
+  .names { display: flex; flex-direction: column; align-items: center; }
+  .names b { font-weight: 700; letter-spacing: .14em; margin-right: -.14em; text-transform: uppercase; }
+  .names i { display: flex; align-items: center; font-style: normal; font-weight: 600; text-transform: uppercase;
+             letter-spacing: .5em; margin-right: -.5em; color: var(--accent2); }
+  .names i::before, .names i::after { content: ""; width: 1.6em; height: 1.5px; margin: 0 .7em;
+             background: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .names i::after { margin-left: .2em; }
+  #brand { position: absolute; left: 0; right: 0; z-index: 8; }
+  .cap { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center;
+         justify-content: flex-start; text-align: center; z-index: 8; }
+  .headline { font-weight: 600; line-height: 1.14; letter-spacing: -.015em; text-wrap: balance; }
+  .headline em, .check em, .grad { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2));
+                        -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .checks { display: flex; flex-direction: column; align-items: flex-start; gap: .22em; font-weight: 600; line-height: 1.2; }
+  .check { display: flex; align-items: center; gap: .42em; }
+  .check svg { width: .92em; height: .92em; flex: none; }
+  .fine { color: var(--muted); font-weight: 400; margin-top: .7em; line-height: 1.3; }
+  #hero { position: absolute; z-index: 5; transform-origin: 0 0; width: 860px; height: 1000px; }
+  .chip { position: absolute; z-index: 9; border: 1.5px solid color-mix(in srgb, var(--muted) 45%, transparent);
+          color: color-mix(in srgb, var(--muted) 70%, white); border-radius: 99px; font-weight: 500; white-space: nowrap; }
+  /* Cards and devices */
+  .card { position: absolute; border-radius: 40px; background: color-mix(in srgb, var(--card) 92%, transparent);
+          border: 1.5px solid rgba(255,255,255,.08); box-shadow: 0 40px 110px rgba(0,0,0,.5); }
+  .eyebrow { font-size: 26px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 12px; border-radius: 99px; padding: 16px 30px; font-size: 32px;
+          font-weight: 600; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.1); }
+  .phone { position: absolute; width: 500px; height: 1000px; left: 180px; top: 0; border-radius: 74px; background: #0c0e13;
+           padding: 13px; box-shadow: 0 50px 130px rgba(0,0,0,.6), inset 0 0 0 2px #2b303b; }
+  .screen { position: relative; height: 100%; border-radius: 62px; background: #eef1f7; overflow: hidden; color: #1b1e25; }
+  .island { position: absolute; top: 20px; left: 50%; width: 140px; height: 40px; margin-left: -70px; border-radius: 20px; background: #000; }
+  .status { position: absolute; top: 26px; left: 50px; font-size: 24px; font-weight: 600; }
+  .chathead { position: absolute; top: 84px; left: 0; right: 0; height: 100px; display: flex; align-items: center; gap: 16px;
+              padding: 0 26px; background: #fff; border-bottom: 1px solid #e3e7ef; }
+  .avatar { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 26px; }
+  .chathead b { display: block; font-size: 26px; font-weight: 600; } .chathead span { font-size: 19px; color: #7a8292; }
+  .msgs { position: absolute; top: 200px; left: 0; right: 0; bottom: 110px; padding: 0 22px; display: flex; flex-direction: column; gap: 16px; }
+  .bubble { max-width: 80%; padding: 16px 20px; border-radius: 24px; font-size: 24px; line-height: 1.3; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .bubble.customer { align-self: flex-start; background: #fff; border-top-left-radius: 8px; }
+  .bubble.business { align-self: flex-end; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent2)));
+                     color: var(--cta_ink); border-top-right-radius: 8px; }
+  .bubble .tag { display: inline-block; font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+                 background: rgba(255,255,255,.22); border-radius: 99px; padding: 3px 12px; margin-bottom: 8px; }
+  .inputbar { position: absolute; left: 22px; right: 22px; bottom: 34px; height: 64px; border-radius: 32px; background: #fff;
+              color: #9aa1af; font-size: 22px; display: flex; align-items: center; padding: 0 26px; }
+  .photo-card { overflow: hidden; }
+  .photo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo-card img { will-change: transform, opacity, filter; }
+  .photo-card .shine { position: absolute; top: -10%; bottom: -10%; width: 45%; pointer-events: none; z-index: 2; mix-blend-mode: screen;
+                       background: linear-gradient(100deg, transparent, rgba(255,255,255,.22) 45%, rgba(255,255,255,.32) 50%, rgba(255,255,255,.22) 55%, transparent); }
+  .photo-card .vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+                          background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.28) 100%); }
+  .photo-dots { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; gap: 10px; z-index: 3; }
+  .photo-dots div { height: 8px; width: 8px; border-radius: 99px; background: rgba(255,255,255,.45); box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  .photo-card .chip { z-index: 3; right: 22px; top: 22px; background: rgba(0,0,0,.55); border-color: rgba(255,255,255,.18); font-size: 24px; padding: 8px 18px; }
+  /* Video photo moves, after the reference ads: a full-screen opening photo, a white-ringed circle,
+     a rounded card with an accent border, and a diagonal sweep between them. */
+  .pfull { position: absolute; inset: 0; z-index: 3; overflow: hidden; opacity: 0; }
+  .pfull img, .pcircle img, .pcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, opacity; }
+  .pshade { position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(180deg, color-mix(in srgb, var(--base) 90%, transparent) 0%, color-mix(in srgb, var(--base) 68%, transparent) 30%,
+                        transparent 54%, transparent 76%, color-mix(in srgb, var(--base) 60%, transparent) 100%); }
+  .pcircle { position: absolute; border-radius: 50%; overflow: hidden; border: 12px solid #fff; opacity: 0;
+             box-shadow: 0 30px 90px rgba(0,0,0,.5); will-change: transform, opacity; }
+  .pcard { position: absolute; border-radius: 40px; overflow: hidden; border: 7px solid var(--accent); opacity: 0;
+           box-shadow: 0 30px 90px rgba(0,0,0,.5); will-change: transform, opacity; }
+  .psweep { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+  .psweep div { position: absolute; top: -6%; bottom: -6%; transform: skewX(-10deg); }
+  .psweep .b1 { background: var(--accent2); } .psweep .b2 { background: var(--accent); }
+  .pchip { position: absolute; z-index: 9; background: rgba(0,0,0,.55); border-color: rgba(255,255,255,.18); }
+  .row { display: flex; align-items: center; gap: 22px; }
+  .tick { width: 52px; height: 52px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--muted) 60%, transparent); flex: none; position: relative; }
+  .tick .fill { position: absolute; inset: -3px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2));
+                display: flex; align-items: center; justify-content: center; }
+  .item { position: relative; border-radius: 26px; padding: 22px 26px; font-size: 36px; font-weight: 500; }
+  .item .hl { position: absolute; inset: 0; border-radius: 26px; border: 2.5px solid var(--accent);
+              background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .item small { display: block; font-size: 26px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+  .star { width: 70px; height: 70px; }
+  /* End card and CTA */
+  .cta { display: inline-flex; align-items: center; justify-content: center; gap: .5em; border-radius: 99px; font-weight: 600;
+         color: var(--cta_ink); background: linear-gradient(90deg, var(--accent), var(--accent2)); white-space: nowrap;
+         box-shadow: 0 0 80px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.3); }
+  .cta svg { width: 1.05em; height: 1.05em; flex: none; }
+  .divider { height: 2px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent2) 60%, #c9a46a), transparent); }
+  .contact { color: color-mix(in srgb, var(--ink) 75%, transparent); font-weight: 400; }
+  #end, #ctagroup { position: absolute; left: 0; right: 0; z-index: 8; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  /* "click" layout (4_creative.json "layout": "click"): built to make people tap. Each product fills the
+     screen width over a blurred copy of itself, captions are big and bold, and a "tap below" bar stays
+     on screen until the end card. */
+  .kbg { position: absolute; inset: 0; z-index: 2; overflow: hidden; }
+  .kbg img { position: absolute; left: -6%; top: -6%; width: 112%; height: 112%; object-fit: cover;
+             filter: blur(40px) brightness(.5) saturate(1.25); }
+  .kshade { position: absolute; inset: 0; z-index: 3;
+            background: linear-gradient(180deg, color-mix(in srgb, var(--base) 80%, transparent) 0%, transparent 32%,
+                        transparent 72%, color-mix(in srgb, var(--base) 75%, transparent) 100%); }
+  .kfg { position: absolute; z-index: 4; overflow: hidden;
+         -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+                 mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+  .kfg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, opacity; }
+  .kglints { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .kstar { position: absolute; opacity: 0; color: #fff;
+           filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px color-mix(in srgb, var(--accent2) 80%, white)); }
+  .kstar svg { width: 100%; height: 100%; display: block; }
+  .ksweep { position: absolute; top: -10%; bottom: -10%; width: 38%; z-index: 3; pointer-events: none; opacity: 0;
+            mix-blend-mode: screen; transform: skewX(-14deg);
+            background: linear-gradient(90deg, transparent, rgba(255,236,190,.0) 20%, rgba(255,240,205,.32) 50%, rgba(255,236,190,0) 80%, transparent); }
+  .click .cta { position: relative; overflow: hidden; }
+  .cshine { position: absolute; top: -20%; bottom: -20%; width: 34%; pointer-events: none; transform: skewX(-18deg); opacity: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); }
+  .kflash { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; }
+  .click .headline { font-weight: 700; filter: drop-shadow(0 4px 18px rgba(0,0,0,.6)); }
+  .kbar { position: absolute; left: 0; right: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; opacity: 0; }
+  .kbar .tag { display: inline-flex; align-items: center; gap: .5em; border-radius: 99px; font-weight: 600; white-space: nowrap;
+               background: color-mix(in srgb, var(--base) 72%, transparent); border: 2.5px solid var(--accent);
+               box-shadow: 0 10px 40px rgba(0,0,0,.45), 0 0 50px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .kbar .tag svg { width: 1.05em; height: 1.05em; flex: none; color: var(--accent2); }
+  .kbar .tag em { font-style: normal; color: var(--accent2); }
+  .kbar .down { margin-top: 10px; color: var(--accent2); filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
+</style>
+</head>
+<body>
+<div id="stage"><div id="banner"></div></div>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+// Motion curves. Entrances decelerate hard (quart), so things land quickly and settle softly;
+// exits and dissolves use ease-in-out, so nothing starts or stops with a jolt.
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 4);
+const easeInOut = x => { const c = clamp(x); return c < .5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2; };
+const easeBack = x => { const c = clamp(x) - 1; return 1 + 2.2 * c * c * c + 1.2 * c * c; };   // a slight overshoot
+// Transition timings in seconds, shared by every ad so the rhythm stays consistent.
+const T = { capIn: .5, capOut: .34, itemIn: .45, photoX: .6, endOut: .45, endIn: .5, endStagger: .09 };
+const HW = 860, HH = 1000;   // the hero's natural size; it is scaled to fit each layout
+const S = { scenes: [], total: 0, isStatic: false, items: [], updates: [], endIdx: -1, photos: [] };
+
+const ICONS = {
+  check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--accent2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  tickw: '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 12.5l4 4L18 8.5" fill="none" stroke="var(--cta_ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  phone: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>',
+  chat: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 10.5h7M8.5 13.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="M12 0C12.9 8.2 15.8 11.1 24 12C15.8 12.9 12.9 15.8 12 24C11.1 15.8 8.2 12.9 0 12C8.2 11.1 11.1 8.2 12 0Z" fill="currentColor"/></svg>',
+  down: '<svg viewBox="0 0 24 24" width="56" height="56"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" width="44" height="44"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="var(--accent2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; }
+const markup = s => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>");
+function div(cls, html, parent, style) {
+  const n = document.createElement("div");
+  if (cls) n.className = cls;
+  if (html != null) n.innerHTML = html;
+  if (style) Object.assign(n.style, style);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+async function loadImage(url) {
+  const img = new Image();
+  img.src = url;
+  try { await img.decode(); } catch { throw new Error("Could not open image: " + decodeURI(url)); }
+  return img;
+}
+// Registers a node that appears at scene `at` (0-based), `delay` seconds into that scene.
+function reveal(node, at = 0, delay = 0, kind = "rise") { S.items.push({ node, at, delay, kind }); node.style.opacity = 0; return node; }
+
+// The store name as a lockup: the client's logo (or, without one, a monogram badge) first, then the
+// name in spaced capitals and the accent word (such as "Jewellers") on a small line between thin rules.
+// People spot the mark before they read the name, so it leads. `h` is the height of the brand zone.
+function wordmark(brand, h, hasLogo, logoOnly) {
+  // A logo that already spells out the name is shown on its own, so the name is not repeated.
+  if (hasLogo && logoOnly) return `<span class="lockup"><span class="logo-slot" style="height:${h}px"></span></span>`;
+  const name = (brand?.name || "").trim(), acc = (brand?.accent || "").trim();
+  const main = acc && name.endsWith(acc) ? name.slice(0, -acc.length).trim() : name;
+  if (!main) return hasLogo ? `<span class="lockup"><span class="logo-slot"></span></span>`
+                            : `<span class="wordmark" style="font-size:${Math.round(h * .62)}px">${esc(name)}</span>`;
+  const mark = hasLogo ? `<span class="logo-slot" style="height:${h}px"></span>`
+    : `<span class="mono" style="width:${h}px;height:${h}px;font-size:${Math.round(h * .52)}px">${esc(main[0].toUpperCase())}</span>`;
+  const second = acc && main !== name ? `<i style="font-size:${Math.round(h * .22)}px;margin-top:${Math.round(h * .1)}px">${esc(acc)}</i>` : "";
+  const big = Math.round(h * (second ? .5 : .62));
+  return `<span class="lockup" style="gap:${Math.round(h * .26)}px">${mark}
+    <span class="names"><b style="font-size:${big}px">${esc(main)}</b>${second}</span></span>`;
+}
+function didone(h) {
+  return `<span class="dd" style="font-size:${h}px"><b>BESPOKE<svg class="ddspark" viewBox="0 0 24 24">`
+    + `<path d="M12 0C12.9 8.2 15.8 11.1 24 12C15.8 12.9 12.9 15.8 12 24C11.1 15.8 8.2 12.9 0 12C8.2 11.1 11.1 8.2 12 0Z"/></svg></b><i>JEWELLERY</i></span>`;
+}
+async function brandNode(spec, height, parent, big = false) {
+  if (S.theme) {   // themes use the Didone wordmark (logo 1) instead of the logo file
+    const n = div("brand", didone(height), parent, { height: height + "px" });
+    n.dataset.grow = 0;
+    return n;
+  }
+  // A logo shown on its own carries the name in small lettering, so it gets more height to stay legible.
+  const logoOnly = !!(spec.logoUrl && spec.logoHasName);
+  const h = logoOnly ? Math.round(height * (big ? 1.5 : 1.3)) : height;
+  const n = div("brand", null, parent, { height: h + "px" });
+  n.innerHTML = wordmark(spec.brand, h, !!spec.logoUrl, logoOnly);
+  n.dataset.grow = h - height;
+  if (spec.logoUrl) {
+    const img = await loadImage(spec.logoUrl);
+    img.className = "logo-img";
+    img.style.maxWidth = Math.round(h * (logoOnly ? 3.4 : 2.6)) + "px";
+    const slot = n.querySelector(".logo-slot");
+    if (spec.logoPlate) {
+      slot.classList.add("plate");
+      Object.assign(slot.style, { padding: `${Math.round(h * .14)}px ${Math.round(h * .26)}px`, borderRadius: Math.round(h * .2) + "px" });
+    }
+    slot.appendChild(img);
+  }
+  return n;
+}
+
+/* ---------- Background: dark base, soft glows, drifting specks ---------- */
+function background(stage, W, H) {
+  const glows = [
+    { c: "var(--glow)", x: .5, y: .6, r: .95, a: .62 },
+    { c: "var(--glow2)", x: .95, y: .24, r: .6, a: .38 },
+    { c: "var(--glow3)", x: .04, y: .92, r: .65, a: .36 },
+  ].map(g => {
+    const n = div("glow", null, stage);
+    const size = g.r * Math.max(W, H);
+    Object.assign(n.style, { width: size + "px", height: size + "px",
+      background: `radial-gradient(circle, color-mix(in srgb, ${g.c} ${g.a * 100}%, transparent) 0%, transparent 68%)` });
+    return { n, g, size };
+  });
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const dots = Array.from({ length: 28 }, () => {
+    const n = div("dot", null, stage);
+    const s = 2 + rnd() * 3;
+    Object.assign(n.style, { width: s + "px", height: s + "px" });
+    return { n, x: rnd() * W, y: rnd() * H, v: 6 + rnd() * 14, a: .08 + rnd() * .22, ph: rnd() * 6 };
+  });
+  S.updates.push(t => {
+    glows.forEach(({ n, g, size }, i) => {
+      const dx = Math.sin(t * .25 + i * 2) * W * .03, dy = Math.cos(t * .2 + i) * H * .02;
+      n.style.left = (g.x * W - size / 2 + dx) + "px";
+      n.style.top = (g.y * H - size / 2 + dy) + "px";
+    });
+    dots.forEach(d => {
+      d.n.style.left = d.x + "px";
+      d.n.style.top = (((d.y - d.v * t) % H) + H) % H + "px";
+      d.n.style.opacity = d.a * (.6 + .4 * Math.sin(t * 1.3 + d.ph));
+    });
+  });
+}
+
+/* ---------- Heroes: one device or card that builds up scene by scene ---------- */
+const HEROES = {
+  photo(h, d, spec) {
+    if (S.isStatic) return HEROES.photoStatic(h, d, spec);
+    if (S.click) return HEROES.photoClick(h, d, spec);
+    // Video. Each beat shows one photo in one of three shapes: beat 1 fills the screen, then the photos
+    // alternate between a ringed circle and a bordered card, two beats each. A change of shape is
+    // covered by a diagonal sweep in the accent colours; a new photo in the same shape pops in.
+    const n = S.photos.length, W = S.W, H = S.H, z = S.zone;
+    if (!n) return;
+    const stage = document.getElementById("stage");
+    const focus = spec.photo_focus || "50% 50%";
+    const fill = box => S.photos.map(img => {
+      const c = img.cloneNode();
+      c.style.objectPosition = focus; c.style.opacity = 0;
+      S.pending.push(c.decode().catch(() => {}));
+      return box.appendChild(c);
+    });
+    const full = div("pfull", null, stage);
+    const fullImgs = fill(full);
+    div("pshade", null, full);
+    const tallSizes = { portrait: { w: 780, h: 960 }, square: { w: 860, h: 860 }, landscape: { w: 860, h: 706 } };
+    const cs = tallSizes[spec.photo_shape] || tallSizes.portrait;
+    const card = div("pcard", null, h, { left: (HW - cs.w) / 2 + "px", top: "10px", width: cs.w + "px", height: cs.h + "px" });
+    const cardImgs = fill(card);
+    const D = Math.min(800, cs.h + 40);
+    const circle = div("pcircle", null, h, { left: (HW - D) / 2 + "px", top: 10 + (cs.h - D) / 2 + "px", width: D + "px", height: D + "px" });
+    const circleImgs = fill(circle);
+    const sweep = div("psweep", '<div class="b1"></div><div class="b2"></div>', stage);
+    const [b1, b2] = sweep.children;
+    if (spec.photo_label) {
+      S.chip = div("chip pchip", esc(spec.photo_label), stage, { right: "70px", top: z.hero.y + z.hero.h - 70 + "px",
+        fontSize: z.banner.f + 2 + "px", padding: `${z.banner.f * .4}px ${z.banner.f * .9}px` });
+    }
+    S.photoParts = [full];
+
+    let plan = null;
+    const makePlan = () => {
+      const beats = S.scenes.filter(s => !s.end);
+      return beats.map((s, i) => {
+        const shape = i === 0 ? "full" : (Math.floor((i - 1) / 2) % 2 ? "card" : "circle");
+        return { start: s.start, dur: s.dur, shape, photo: i % n };
+      }).map((b, i, all) => ({ ...b, move: i === 0 ? "none" : all[i - 1].shape !== b.shape ? "sweep" : all[i - 1].photo !== b.photo ? "pop" : "none",
+                               prev: i ? all[i - 1].photo : b.photo }));
+    };
+    const SW = .55;   // sweep length; it fully covers the screen on the cut
+    const show = (imgs, k, s) => imgs.forEach((img, j) => {
+      img.style.opacity = j === k ? 1 : 0;
+      if (j === k) img.style.transform = `scale(${s})`;
+    });
+    S.updates.push(t => {
+      plan = plan || makePlan();
+      let bi = plan.length - 1;
+      for (let j = 0; j < plan.length; j++) if (t < plan[j].start + plan[j].dur) { bi = j; break; }
+      const b = plan[bi], lt = t - b.start;
+      const drift = 1.05 + .08 * easeInOut(lt / (b.dur + .6));   // slow push-in on every photo
+      // Shapes
+      full.style.opacity = b.shape === "full" ? 1 : 0;
+      if (b.shape === "full") show(fullImgs, b.photo, 1.02 + .07 * easeInOut(t / Math.max(b.dur, 1)));
+      [["circle", circle, circleImgs, .3], ["card", card, cardImgs, .84]].forEach(([name, box, imgs, from]) => {
+        if (b.shape !== name) { box.style.opacity = 0; return; }
+        let s = 1, k = b.photo, o = 1;
+        if (b.move === "sweep") {            // pops in as the sweep clears
+          const x = (lt - .06) / .5;
+          s = from + (1 - from) * easeBack(x); o = clamp(x * 3);
+        } else if (b.move === "pop") {        // the old photo dips, the new one springs in
+          const x = lt / .5;
+          if (x < .32) { k = b.prev; s = 1 - .1 * easeInOut(x / .32); }
+          else s = .9 + .1 * easeBack((x - .32) / .68);
+        }
+        box.style.opacity = o;
+        box.style.transform = `scale(${s})`;
+        show(imgs, k, drift);
+      });
+      // Sweep across any cut where the shape changes
+      let p = -1;
+      for (const c of plan) if (c.move === "sweep" && Math.abs(t - c.start) < SW / 2) p = easeInOut((t - c.start + SW / 2) / SW);
+      if (p < 0) { sweep.style.display = "none"; return; }
+      sweep.style.display = "block";
+      const L = W * (1.4 - 3.8 * p);
+      Object.assign(b2.style, { left: L + "px", width: 2 * W + "px" });
+      Object.assign(b1.style, { left: L - .2 * W + "px", width: .12 * W + "px" });
+    });
+  },
+  photoClick(h, d, spec) {
+    // "click" layout: every beat shows one product across the full width, over a blurred, darkened copy
+    // of the same photo. A new product pops in slightly large with a soft flash and settles; each keeps
+    // a slow push-in. The first photo is already on screen at frame 0.
+    const n = S.photos.length, W = S.W, z = S.zone;
+    if (!n) return;
+    const stage = document.getElementById("stage");
+    const focus = spec.photo_focus || "50% 50%";
+    const ratio = { portrait: 1.18, square: 1, landscape: .75 }[spec.photo_shape] || 1;
+    const fh = Math.min(z.hero.h, Math.round(W * ratio));
+    // The photo box: full width by default; per theme an arch, the whole screen, or a tilted card.
+    const th = S.theme;
+    let bx = 0, bw = W, bh = fh, by = z.hero.y + (z.hero.h - fh) / 2;
+    if (th === "editorial") { bw = 840; bh = Math.min(z.hero.h - 40, Math.round(840 * 1.24)); bx = (W - bw) / 2; by = z.hero.y + (z.hero.h - bh) / 2; }
+    if (th === "cinematic") { bx = 0; by = 0; bw = W; bh = S.H; }
+    if (th === "pop") { bw = bh = 820; bx = (W - bw) / 2 + 12; by = z.hero.y + (z.hero.h - bh) / 2; }
+    const zoomBase = th === "cinematic" ? 1.32 : 1;   // cinematic: a macro close-up of the piece
+    const blob = th === "pop" ? div("pblob", null, stage, { width: 1300 + "px", height: 1300 + "px", left: -110 + "px", top: by - 160 + "px" }) : null;
+    const bg = div("kbg", null, stage);
+    if (th) bg.style.display = "none";
+    const fg = div("kfg" + (th ? " k-" + th : ""), null, stage, { left: bx + "px", width: bw + "px", height: bh + "px", top: by + "px" });
+    const extras = blob ? [blob] : [];   // these fade away with the photos when the end card arrives
+    if (th === "cinematic") { extras.push(div("cvig", null, stage)); div("cgrain", null, stage); div("cframe", null, stage); }
+    if (th === "editorial" && spec.eyebrow) extras.push(div("eyebrow-t", esc(spec.eyebrow), stage, { top: z.eyebrow + "px" }));
+    let sticker = null;
+    if (th === "pop" && spec.sticker) {
+      sticker = div("psticker", esc(spec.sticker), stage, { left: W - 300 + "px", top: by - 120 + "px" });
+      extras.push(sticker);
+    }
+    const fill = box => S.photos.map(img => {
+      const c = img.cloneNode();
+      c.style.objectPosition = focus; c.style.opacity = 0;
+      S.pending.push(c.decode().catch(() => {}));
+      return box.appendChild(c);
+    });
+    const bgImgs = fill(bg), fgImgs = fill(fg);
+    div("kshade", null, bg);
+    const flash = div("kflash", null, stage);
+    S.photoParts = [bg, fg, flash, ...extras];
+    let beats = null;
+    // CTR effects. Glints twinkle on each photo's real highlights (spots render.py found in the image,
+    // `photoGlints`, as fractions of the photo), one after another; a warm light sweep crosses the
+    // piece once per beat, like light catching metal.
+    const glintBox = div("kglints", null, fg);
+    const stars = [0, 1, 2].map(() => div("kstar", ICONS.star, glintBox));
+    const sweepBand = div("ksweep", null, fg);
+    const spot = (j, g, s) => {   // a photo point -> position in the fg box (object-fit: cover, scaled about the centre)
+      const img = S.photos[j], p = (spec.photoGlints || [])[j]?.[g];
+      if (!p) return null;
+      const iw = img.naturalWidth, ih = img.naturalHeight, c = Math.max(bw / iw, bh / ih);
+      const x = (bw - iw * c) / 2 + p[0] * iw * c, y = (bh - ih * c) / 2 + p[1] * ih * c;
+      return [bw / 2 + (x - bw / 2) * s, bh / 2 + (y - bh / 2) * s];
+    };
+    // Smooth version: each photo drifts in one continuous, linear-feeling push from the moment it
+    // appears until it has fully faded out, so nothing ever stops or jumps. A new photo dissolves in
+    // over XF seconds, settling from slightly larger, while the old one keeps drifting underneath.
+    const XF = .55;
+    const drift = (since, dur) => 1 + .075 * clamp(since / (dur + XF));   // never stops mid-move
+    S.updates.push(t => {
+      beats = beats || S.scenes.filter(s => !s.end);
+      let bi = beats.length - 1;
+      for (let j = 0; j < beats.length; j++) if (t < beats[j].start + beats[j].dur) { bi = j; break; }
+      const b = beats[bi], lt = t - b.start, k = bi % n, prev = bi ? (bi - 1) % n : k;
+      const pb = bi ? beats[bi - 1] : b;
+      const x = bi ? clamp(lt / XF) : 1, e = easeInOut(x);
+      [bgImgs, fgImgs].forEach((imgs, layer) => imgs.forEach((img, j) => {
+        let o = 0, s = 1;
+        if (j === k) { o = e; s = drift(lt, b.dur) * (1 + .04 * (1 - easeOut(x))); }
+        else if (j === prev && x < 1) { o = 1; s = drift(t - pb.start, pb.dur); }
+        if (!layer) s = 1.04 + (s - 1) * .5;    // the blurred backdrop moves at half speed, for depth
+        img.style.opacity = o; img.style.zIndex = j === k ? 2 : 1;
+        img.style.transform = `scale(${s * (layer ? zoomBase : 1)})`;
+      }));
+      flash.style.opacity = 0;
+      if (th === "pop") fg.style.transform = `rotate(${-4 + 1.1 * Math.sin(t * Math.PI * 2 / 5)}deg)`;   // a gentle wobble
+      if (sticker) sticker.style.transform = `rotate(${12 + 6 * Math.sin(t * Math.PI * 2 / 4)}deg) scale(${1 + .03 * Math.sin(t * Math.PI * 2 / 1.6)})`;
+      // Glints: three staggered twinkles per beat, after the dissolve has settled.
+      const s = drift(lt, b.dur) * zoomBase;
+      stars.forEach((st, g) => {
+        const pos = spot(k, g, s), p = (lt - (bi ? XF : .25) - g * .42) / .75;
+        const v = pos && p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0;
+        st.style.opacity = v;
+        if (!v) return;
+        const size = [100, 72, 86][g];
+        Object.assign(st.style, { left: pos[0] + "px", top: pos[1] + "px", width: size + "px", height: size + "px",
+                                  transform: `translate(-50%,-50%) scale(${.25 + .85 * v}) rotate(${p * 70}deg)` });
+      });
+      // Light sweep: one slow pass across the piece in the middle of each beat.
+      const sp = (lt - (bi ? XF : .3)) / Math.min(1.1, b.dur - .5);
+      sweepBand.style.opacity = sp > 0 && sp < 1 ? Math.sin(sp * Math.PI) * .9 : 0;
+      sweepBand.style.left = (-45 + 150 * easeInOut(sp)) + "%";
+    });
+  },
+  photoStatic(h, d, spec) {   // still images (1:1 and 9:16): the first photo in a plain card
+    // On 9:16 the card follows photo_shape, so small photos are not cropped hard. Landscape on square images.
+    const tallSizes = { portrait: { left: "40px", width: "780px", height: "960px" },
+                        square: { left: "0px", width: "860px", height: "860px" },
+                        landscape: { left: "0px", width: "860px", height: "706px" } };
+    const size = S.tall ? (tallSizes[spec.photo_shape] || tallSizes.portrait) : { left: "10px", width: "840px", height: "600px" };
+    const card = div("card photo-card", null, h, { top: "10px", ...size });
+    S.photos.forEach((img, k) => {
+      img.style.objectPosition = spec.photo_focus || "50% 50%";
+      img.style.opacity = k === 0 ? 1 : 0;
+      card.appendChild(img);
+    });
+    div("vignette", null, card);
+    const shine = div("shine", null, card);
+    if (spec.photo_label) div("chip", esc(spec.photo_label), card);
+    reveal(card, 0, 0, "rise");
+
+    S.updates.push(() => {   // a still image shows the first photo, slightly enlarged so its edges stay clean
+      S.photos.forEach((img, k) => { img.style.opacity = k === 0 ? 1 : 0; img.style.transform = "scale(1.04)"; });
+      shine.style.opacity = 0;
+    });
+  },
+  chat(h, d) {
+    const phone = div("phone", null, h);
+    const screen = div("screen", null, phone);
+    div("island", null, screen);
+    div("status", "10:30", screen);
+    const head = div("chathead", `<div class="avatar">${esc((d.title || "?").trim()[0])}</div><div><b>${esc(d.title)}</b><span>${esc(d.subtitle || "online")}</span></div>`, screen);
+    const list = div("msgs", null, screen);
+    const seen = {};
+    (d.messages || []).forEach(m => {
+      const at = m.at ?? 0;
+      seen[at] = (seen[at] || 0) + 1;
+      const b = div("bubble " + (m.from === "business" ? "business" : "customer"),
+        (m.tag ? `<span class="tag">${esc(m.tag)}</span><br>` : "") + esc(m.text), list);
+      reveal(b, at, (seen[at] - 1) * .55, "pop");
+    });
+    div("inputbar", "Message", screen);
+    reveal(phone, 0, 0, "rise");
+  },
+  rating(h, d) {
+    const card = div("card", null, h, { left: "60px", top: "60px", width: "740px", height: "560px", padding: "56px 60px" });
+    div("eyebrow", esc(d.source || "Reviews"), card);
+    const big = div("", null, card, { display: "flex", alignItems: "baseline", gap: "24px", marginTop: "18px" });
+    div("grad", esc(d.score), big, { fontSize: "190px", fontWeight: 700, lineHeight: "1" });
+    div("", esc(d.out_of || "/ 5"), big, { fontSize: "52px", color: "var(--muted)", fontWeight: 500 });
+    const stars = div("", null, card, { position: "relative", height: "70px", width: "390px", marginTop: "14px" });
+    const starRow = color => Array.from({ length: 5 }, () =>
+      `<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${color}"/></svg>`).join("");
+    div("", starRow("rgba(255,255,255,.14)"), stars, { position: "absolute", inset: 0, display: "flex", gap: "10px" });
+    const fill = div("", null, stars, { position: "absolute", left: 0, top: 0, bottom: 0, overflow: "hidden", width: "0%" });
+    div("", starRow("#f5c04a"), fill, { display: "flex", gap: "10px", width: "390px" });
+    S.items.push({ node: fill, at: d.at ?? 0, delay: .35, kind: "width", target: (Number(d.stars || d.score) / 5) * 100 });
+    div("", esc(d.count), card, { fontSize: "40px", fontWeight: 600, marginTop: "26px" });
+    if (d.note) div("", esc(d.note), card, { fontSize: "26px", color: "var(--muted)", marginTop: "10px" });
+    reveal(card, 0, 0, "rise");   // the card is there from the start; the stars fill on d.at
+    const chips = div("", null, h, { position: "absolute", left: "60px", right: "60px", top: "680px", display: "flex",
+                                     flexWrap: "wrap", gap: "20px", justifyContent: "center" });
+    (d.chips || []).forEach((c, i) => reveal(div("pill", `<span class="grad">✓</span>${esc(c.text)}`, chips), c.at ?? 0, i * .4, "pop"));
+  },
+  stat(h, d) {
+    const card = div("card", null, h, { left: "60px", top: "40px", width: "740px", height: "700px", padding: "56px 56px",
+                                        display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" });
+    div("eyebrow", esc(d.eyebrow), card);
+    if (d.flow) {
+      const f = div("row", null, card, { marginTop: "40px", gap: "16px" });
+      d.flow.forEach((step, i) => {
+        if (i) reveal(div("", ICONS.arrow, f), step.at ?? 0, 0, "pop");
+        reveal(div("pill", esc(step.text), f), step.at ?? 0, i ? .25 : 0, "pop");
+      });
+    }
+    const v = div("grad", esc(d.value), card, { fontSize: "230px", fontWeight: 700, lineHeight: "1", marginTop: "36px" });
+    reveal(v, d.value_at ?? 0, .1, "pop");
+    const l = div("", esc(d.label), card, { fontSize: "52px", fontWeight: 600, marginTop: "6px" });
+    reveal(l, d.value_at ?? 0, .3, "rise");
+    if (d.note) reveal(div("", esc(d.note), card, { fontSize: "30px", color: "var(--muted)", marginTop: "22px" }), d.value_at ?? 0, .5, "rise");
+    reveal(card, 0, 0, "rise");
+  },
+  checklist(h, d) {
+    const card = div("card", null, h, { left: "80px", top: "30px", width: "700px", padding: "50px 46px 40px" });
+    div("eyebrow", esc(d.title), card, { marginBottom: "26px", paddingLeft: "26px" });
+    (d.items || []).forEach(it => {
+      const row = div("item row", null, card);
+      if (it.highlight_at != null) reveal(div("hl", null, row), it.highlight_at, .2, "pop");
+      const tick = div("tick", null, row);
+      if (it.done_at != null) reveal(div("fill", ICONS.tickw, tick), it.done_at, .25, "pop");
+      div("", esc(it.text) + (it.note ? "" : ""), row, { position: "relative" });
+      if (it.note) {
+        const note = row.lastChild;
+        const small = document.createElement("small");
+        small.textContent = it.note;
+        note.appendChild(small);
+        reveal(small, it.highlight_at ?? 0, .45, "rise");
+      }
+    });
+    reveal(card, 0, 0, "rise");
+  },
+};
+
+/* ---------- Layout ---------- */
+function zones(W, H, isStatic, click, photo, theme) {
+  if (theme && click && H > W) {
+    const base = { banner: { x: 64, y: 70, f: 24 }, chip: { y: 1330 }, cta: { y: 1440, f: 40 }, bar: { y: 1410, f: 38 } };
+    if (theme === "editorial")
+      return { ...base, brand: { y: 70, h: 120 }, eyebrow: 236, cap: { y: 286, h: 290, f: 100 },
+               hero: photo ? { y: 610, h: 1080 } : { y: 600, h: 960 }, end: { cap: 430, h: 200, f: 46 } };
+    if (theme === "cinematic")
+      return { ...base, brand: { y: 86, h: 110 }, cap: photo ? { y: 1300, h: 330, f: 116 } : { y: 270, h: 290, f: 96 },
+               hero: photo ? { y: 0, h: H } : { y: 600, h: 960 }, end: { cap: 500, h: 200, f: 44 } };
+    return { ...base, brand: { y: 64, h: 92 }, cap: photo ? { y: 196, h: 520, f: 158 } : { y: 196, h: 330, f: 120 },
+             hero: photo ? { y: 760, h: 920 } : { y: 560, h: 1000 }, end: { cap: 420, h: 190, f: 54 } };
+  }
+  // "click" video: smaller logo up top, big captions, the product across the full width, and the tap bar
+  // above the platform's own caption and button (Reels covers roughly the bottom fifth).
+  if (click && H > W) {
+    return { banner: { x: 64, y: 70, f: 24 }, brand: { y: 150, h: 80 },
+             cap: { y: 262, h: 230, f: 88 }, hero: photo ? { y: 500, h: 1100 } : { y: 500, h: 880 },
+             chip: { y: 1330 }, cta: { y: 1440, f: 40 }, bar: { y: 1410, f: 38 },
+             end: { cap: 470, brand: 690, h: 150, f: 52 } };
+  }
+  if (H > W) {
+    return { banner: { x: 64, y: 84, f: 24 }, brand: { y: 236, h: 100 },
+             cap: { y: 374, h: 215, f: 66 }, hero: isStatic ? { y: 610, h: 780 } : { y: 618, h: 960 },
+             chip: { y: 1330 }, cta: { y: 1440, f: 40 },
+             end: { cap: 500, brand: 690, h: 170, f: 40 } };
+  }
+  return { banner: { x: 36, y: 26, f: 17 }, brand: { y: 84, h: 62 },
+           cap: { y: 162, h: 150, f: 50 }, hero: { y: 312, h: 486 }, chip: { y: 760 }, cta: { y: 872, f: 32 },
+           end: { cap: 220, brand: 400, h: 136, f: 34 } };
+}
+
+// Shrinks a node's font until it fits its box.
+function fit(node, maxH, size, maxW) {
+  for (let s = size; s > 18; s -= 2) {
+    node.style.fontSize = s + "px";
+    if (node.scrollHeight <= maxH && node.scrollWidth <= (maxW || node.clientWidth) + 1) return;
+  }
+}
+
+function capNode(sc, z, W) {
+  const n = div("cap fitbox", null, document.getElementById("stage"),
+                { top: z.y + "px", height: z.h + "px", paddingLeft: "70px", paddingRight: "70px" });
+  if (sc.checks && sc.checks.length) {
+    const c = div("checks", null, n);
+    sc.checks.forEach(line => div("check", ICONS.check + `<span>${markup(line)}</span>`, c));
+  } else if (sc.headline) {
+    div("headline", markup(sc.headline), n);
+  }
+  // On images the condition sits under the CTA instead, so it is not shown twice.
+  if (sc.fine && !S.isStatic) div("fine", esc(sc.fine), n, { fontSize: ".42em" });
+  fit(n, z.h, z.f);
+  return n;
+}
+
+function ctaHTML(text, f) {
+  const icon = /whatsapp|message/i.test(text) ? ICONS.chat
+    : /catalogue|website|shop|visit|browse/i.test(text) ? ICONS.web : ICONS.phone;
+  return `<div class="cta" style="font-size:${f}px;padding:${f * .62}px ${f * 1.3}px">${icon}<span>${esc(text)}</span></div>`;
+}
+
+async function setup(spec, opts) {
+  const { width: W, height: H, mode } = opts;
+  S.isStatic = mode === "static";
+  S.tall = H > W;
+  S.W = W; S.H = H; S.pending = [];
+  S.click = !S.isStatic && spec.layout === "click";
+  const stage = document.getElementById("stage");
+  if (S.click) stage.classList.add("click");
+  S.theme = spec.theme || "";
+  if (S.theme) stage.classList.add("t-" + S.theme);
+  for (const k in spec.palette) document.documentElement.style.setProperty("--" + k, spec.palette[k]);
+  await document.fonts.load('600 40px "Outfit"');
+  await document.fonts.load('700 40px "Outfit"');
+  if (S.theme) await Promise.all(['500 40px "Bodoni"', 'italic 400 40px "Bodoni"', '500 40px "Corm"', '800 40px "Brico"', '700 40px "Brico"']
+                                   .map(f => document.fonts.load(f)));
+  const z = zones(W, H, S.isStatic, S.click, (spec.hero?.type || (spec.photoUrls.length ? "photo" : "none")) === "photo", S.theme);
+  background(stage, W, H);
+
+  const banner = document.getElementById("banner");
+  banner.textContent = spec.banner || "";
+  Object.assign(banner.style, { left: z.banner.x + "px", top: z.banner.y + "px", fontSize: z.banner.f + "px",
+                                padding: `${z.banner.f * .45}px ${z.banner.f * .9}px` });
+  if (!spec.banner) banner.style.display = "none";
+
+  const brand = await brandNode(spec, z.brand.h, stage);
+  brand.id = "brand";
+  brand.style.top = z.brand.y - Number(brand.dataset.grow) / 2 + "px";   // a taller logo stays centred on the same line
+
+  // Hero
+  const hero = div("", null, stage);
+  hero.id = "hero";
+  const type = spec.hero?.type || (spec.photoUrls.length ? "photo" : "none");
+  if (spec.photoUrls.length) S.photos = await Promise.all((S.isStatic ? spec.photoUrls.slice(0, 1) : spec.photoUrls).map(loadImage));
+  S.zone = z;
+  if (HEROES[type]) HEROES[type](hero, spec.hero || {}, spec);
+  await Promise.all(S.pending);
+  // Scale the hero to its real content and centre it in its zone, so cards never leave a gap below.
+  const contentH = Math.max(100, ...[...hero.children].map(k => k.offsetTop + k.offsetHeight)) + 20;
+  hero.style.height = contentH + "px";
+  const scale = Math.min((W - 80) / HW, z.hero.h / contentH, 1.18);
+  const heroTop = z.hero.y + (z.hero.h - contentH * scale) / 2;
+  Object.assign(hero.style, { left: (W - HW * scale) / 2 + "px", top: heroTop + "px", transform: `scale(${scale})` });
+  let chip = null;
+  if (spec.label && type !== "photo") {
+    chip = div("chip", esc(spec.label), stage, { right: (W - HW * scale) / 2 + 60 * scale + "px", top: heroTop + (contentH - 10) * scale + "px",
+                                                 fontSize: z.banner.f + 2 + "px", padding: `${z.banner.f * .4}px ${z.banner.f * .9}px` });
+    reveal(chip, 0, .3, "fade");   // arrives with the mock-up, never on an empty screen
+  }
+
+  // Captions (video) or static headline + CTA (image)
+  const list = S.isStatic ? [{ ...spec.static, dur: 1 }] : spec.scenes;
+  let clock = 0;
+  S.scenes = list.map((sc, i) => {
+    const entry = { sc, start: clock, dur: sc.dur, end: !!sc.end };
+    if (sc.end) {
+      S.endIdx = i;
+    } else {
+      entry.node = capNode(sc, z.cap, W);
+    }
+    clock += sc.dur;
+    return entry;
+  });
+  S.total = clock;
+
+  if (S.isStatic) {
+    const st = spec.static;
+    const g = div("", null, stage);
+    g.id = "ctagroup";
+    g.style.top = z.cta.y + "px";
+    if (st.cta) g.innerHTML = ctaHTML(st.cta, z.cta.f);
+    if (st.contact) div("contact", esc(st.contact), g, { fontSize: z.cta.f * .68 + "px", marginTop: z.cta.f * .55 + "px" });
+    if (st.fine) div("fine", esc(st.fine), g, { fontSize: z.cta.f * .55 + "px", marginTop: z.cta.f * .3 + "px", paddingLeft: "60px", paddingRight: "60px" });
+  } else if (S.endIdx >= 0) {
+    const sc = S.scenes[S.endIdx].sc;
+    const end = div("", null, stage);
+    end.id = "end";
+    end.style.top = z.end.cap + "px";
+    const parts = [];
+    if (sc.headline) parts.push(div("headline", markup(sc.headline), end, { fontSize: z.cap.f * .92 + "px", padding: "0 70px" }));
+    const big = await brandNode(spec, z.end.h, end, true);
+    big.style.marginTop = S.tall ? "70px" : "40px";
+    parts.push(big);
+    parts.push(div("divider", null, end, { width: "420px", marginTop: "34px" }));
+    if (sc.service) parts.push(div("", esc(sc.service), end, { fontSize: z.end.f * .95 + "px", fontWeight: 500, marginTop: "26px",
+                                                              color: "color-mix(in srgb, var(--ink) 85%, transparent)" }));
+    if (sc.cta) { const c = div("", ctaHTML(sc.cta, z.end.f), end, { marginTop: "44px" }); parts.push(c); S.endCta = { wrap: c, idx: parts.length - 1 }; }
+    if (sc.contact) parts.push(div("contact", esc(sc.contact), end, { fontSize: z.end.f * .7 + "px", marginTop: "30px" }));
+    if (sc.fine) parts.push(div("fine", esc(sc.fine), end, { fontSize: z.end.f * .55 + "px", padding: "0 70px" }));
+    S.end = { node: end, parts, start: S.scenes[S.endIdx].start };
+    // The tap bar: a label (not a fake button) pointing down to the platform's real button, on screen
+    // from the first second until the end card takes over. Text from the ad's `tap_bar`.
+    if (S.click && spec.tap_bar) {
+      const bar = div("kbar", `<div class="tag" style="font-size:${z.bar.f}px;padding:${z.bar.f * .5}px ${z.bar.f * 1.05}px">`
+        + `${/whatsapp|message/i.test(spec.tap_bar) ? ICONS.chat : ICONS.web}<span>${markup(spec.tap_bar)}</span></div>`
+        + `<div class="down">${ICONS.down}</div>`, stage, { top: z.bar.y + "px" });
+      S.bar = { node: bar, down: bar.lastElementChild, until: S.end.start };
+    }
+  }
+  S.hero = hero; S.brand = brand; S.chip = chip || S.chip;   // a photo hero places its own label
+  return S.photos.map(img => ({ name: decodeURI(img.src.split("/").pop()), width: img.naturalWidth, height: img.naturalHeight }));
+}
+
+function sceneIndex(t) {
+  const i = S.scenes.findIndex(s => t < s.start + s.dur);
+  return i < 0 ? S.scenes.length - 1 : i;
+}
+
+function seek(t) {
+  if (S.isStatic) t = 0;
+  S.updates.forEach(u => u(t));
+  // Hero items appear on their scene. Opacity runs ahead of the motion, so a phone or card is solid
+  // while it is still settling and never looks see-through. Items on the first scene start at once.
+  S.items.forEach(it => {
+    const sc = S.scenes[Math.min(it.at, S.scenes.length - 1)];
+    const lead = it.at === 0 && !it.delay ? 0 : .1;
+    const x = S.isStatic ? 1 : (t - (sc ? sc.start : 0) - lead - it.delay) / T.itemIn;
+    const p = easeOut(x);
+    if (it.kind === "width") {   // the rating stars fill smoothly from left to right
+      const w = S.isStatic ? 1 : easeInOut((t - (sc ? sc.start : 0) - lead - it.delay) / .9);
+      it.node.style.width = w * it.target + "%"; it.node.style.opacity = 1; return;
+    }
+    it.node.style.opacity = clamp(x * 2.2);
+    if (it.kind === "fade") return;
+    it.node.style.transform = it.kind === "pop" ? `translateY(${(1 - p) * 14}px) scale(${.92 + .08 * easeBack(x)})`
+                                                : `translateY(${(1 - p) * 56}px)`;
+  });
+  if (S.isStatic) { S.scenes.forEach(s => s.node && (s.node.style.opacity = 1)); return; }
+  // Captions: the old line lifts away and fades just before the cut, the new one rises in on the cut.
+  // There is no long blur and no empty gap between them. The first line is already arriving on frame 0,
+  // so the ad never opens on a blank screen.
+  S.scenes.forEach((s, i) => {
+    if (!s.node) return;
+    const local = t - s.start + (i === 0 ? .12 : 0), last = i === S.scenes.length - 1;
+    const on = local > -0.01 && local < s.dur + (i === 0 ? .12 : 0) + .01;
+    s.node.style.display = on ? "flex" : "none";
+    if (!on) return;
+    const x = local / T.capIn, e = easeOut(x);
+    const o = last ? 1 : 1 - easeInOut((t - s.start - (s.dur - T.capOut)) / T.capOut);
+    s.node.style.opacity = clamp(x * 1.8) * o;
+    s.node.style.filter = e < 1 ? `blur(${(1 - e) * 6}px)` : "none";
+    // In the click layout the opening line pops in with a slight bounce, to stop the scroll.
+    const pop = S.click && i === 0 ? ` scale(${.86 + .14 * easeBack(local / .55)})` : "";
+    s.node.style.transform = `translateY(${(1 - e) * 28 - (1 - o) * 16}px)${pop}`;
+  });
+  if (S.bar) {   // rises in at 0.5 s, breathes, the arrow bobs; it lifts away as the end card arrives
+    const inn = easeOut((t - .5) / .45), out = 1 - easeInOut((t - S.bar.until + .05) / .35);
+    const o = clamp(inn * 1.6) * out;
+    S.bar.node.style.opacity = o;
+    S.bar.node.style.transform = `translateY(${(1 - inn) * 30}px) scale(${1 + .025 * (1 - Math.cos(t * Math.PI * 2 / 1.4)) / 2})`;
+    S.bar.down.style.transform = `translateY(${8 * Math.abs(Math.sin(t * Math.PI / .7))}px)`;
+  }
+  // End card: the hero and small logo ease away while the big logo and CTA are already arriving,
+  // so there is no empty, blurry moment. The CTA then breathes gently to draw the eye.
+  if (S.end) {
+    const away = 1 - easeInOut((t - S.end.start + .05) / T.endOut);
+    [S.hero, S.brand, S.chip, ...(S.photoParts || [])].forEach(n => { if (!n) return;
+      // The chip has its own fade-in (set above this frame), so it is scaled rather than overwritten.
+      const own = n === S.chip || (S.photoParts || []).includes(n);   // these set their own opacity each frame, so scale it
+      n.style.opacity = (own ? Number(n.style.opacity === "" ? 1 : n.style.opacity) : 1) * away;
+      n.style.filter = away < 1 ? `blur(${(1 - away) * 6}px)` : "none"; });
+    S.end.node.style.display = t >= S.end.start - .01 ? "flex" : "none";
+    S.end.parts.forEach((p, j) => {
+      const x = (t - S.end.start - .12 - j * T.endStagger) / T.endIn, e = easeOut(x);
+      p.style.opacity = clamp(x * 1.8);
+      p.style.filter = e < 1 ? `blur(${(1 - e) * 6}px)` : "none";
+      p.style.transform = `translateY(${(1 - e) * 26}px)`;
+    });
+    if (S.endCta) {
+      const landed = S.end.start + .12 + S.endCta.idx * T.endStagger + T.endIn;
+      const since = t - landed, env = easeInOut(since / .6);
+      const pulse = since > 0 ? 1 + .028 * env * (1 - Math.cos(since * Math.PI * 2 / 1.6)) / 2 : 1;
+      const cta = S.endCta.wrap.firstElementChild;
+      if (cta) cta.style.transform = `scale(${pulse})`;
+      if (cta && S.click) {   // a shimmer crosses the button every 1.8 s once it has landed
+        const sh = cta.querySelector(".cshine") || div("cshine", null, cta);
+        const q = since > 0 ? (since % 1.8) / .8 : 2;
+        sh.style.opacity = q < 1 ? 1 : 0;
+        sh.style.left = (-60 + 190 * easeInOut(q)) + "%";
+      }
+    }
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BizBhAI Launch Checklist</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>After /make-ads: Launch Checklist</h1>
+<p class="sub">Everything to do after <code>/make-ads &lt;client&gt;</code> to get the campaigns running on Meta and Google | 23 November 2026</p>
+<p class="aud">For the BizBhAI developer launching a client. You can type each command yourself, or just say the sentence in quotes to Claude Code and it runs the command for you.</p>
+
+<h2>At a glance</h2>
+<table>
+<tr><th style="width:4%">#</th><th style="width:30%">Step</th><th style="width:14%">Who</th><th>What to say to Claude (or do)</th><th style="width:11%">Spends money?</th></tr>
+<tr><td>0</td><td>Make the ads</td><td>Claude</td><td>"/make-ads maharani-jewellers"</td><td>No</td></tr>
+<tr><td>1</td><td>Review the ads and plans</td><td>Developer</td><td>Open <code>ads/index.html</code></td><td>No</td></tr>
+<tr><td>2</td><td>One-time BizBhAI setup</td><td>Developer</td><td>Fill in the empty lines in <code>.env</code> (page 2)</td><td>No</td></tr>
+<tr><td>3</td><td>Client gives access</td><td>Client</td><td>Meta partner access, Google manager link, payment methods</td><td>No</td></tr>
+<tr><td>4</td><td>Fill in client details</td><td>Developer</td><td><code>meta.json</code> and <code>google.json</code></td><td>No</td></tr>
+<tr><td>5</td><td>Owner approval</td><td>Developer</td><td>Fill in <code>approval.json</code></td><td>No</td></tr>
+<tr><td>6</td><td>Make the final ads</td><td>Claude</td><td>"Make the final ads for maharani-jewellers"</td><td>No</td></tr>
+<tr><td>7</td><td>Check what's missing</td><td>Claude</td><td>"Dry run Meta and Google for maharani-jewellers"</td><td>No</td></tr>
+<tr><td>8</td><td>Build, paused</td><td>Claude</td><td>"Create the Meta and Google campaigns for maharani-jewellers"</td><td>No</td></tr>
+<tr><td>9</td><td>Check in Ads Manager / Google Ads</td><td>Developer</td><td>Open the links Claude gives</td><td>No</td></tr>
+<tr><td>10</td><td>Go live</td><td>Claude</td><td>"Go live on Meta and Google for maharani-jewellers"</td><td><b>Yes</b></td></tr>
+<tr><td>11</td><td>Track and adjust</td><td>Developer</td><td>"What's the Meta and Google status for maharani-jewellers?"</td><td>No</td></tr>
+</table>
+<div class="callout"><b>Nothing is spent until step 10.</b> Steps 7 and 8 never spend money: step 8 builds everything <b>paused</b>. Every launch command refuses to run until the owner's approval is recorded.</div>
+
+<h2>Step 1. Review the ads and plans</h2>
+<p>Open <code>ads/&lt;client&gt;/index.html</code> (or <code>ads/index.html</code>). Check:</p>
+<ul class="check">
+<li>Every ad, its copy and script. Have someone read the Hinglish lines aloud.</li>
+<li><b>Meta plan</b> <code>7_campaign.json</code>: goal (website / WhatsApp / calls), daily budget, dates, area, which ads are switched on, plus any <code>extra_campaigns</code> (for example the WhatsApp ad).</li>
+<li><b>Google plan</b> <code>9_google.json</code>: website link, Search budget, YouTube Shorts budget, headlines and keywords.</li>
+<li>Anything to change? Just tell Claude, for example "Make the Google budget Rs 300 a day".</li>
+</ul>
+
+<h2 class="pb">Step 2. One-time BizBhAI setup (do once, used for every client)</h2>
+<p>All of these lines are already in <code>.env</code> in the project folder, empty, each with a note. Fill them in; never paste them into a chat.</p>
+<table>
+<tr><th style="width:36%">.env line</th><th>Where to get it</th></tr>
+<tr><td colspan="2" style="background:#f4eef1"><b>Meta</b></td></tr>
+<tr><td><code>META_ACCESS_TOKEN</code></td><td>business.facebook.com &rarr; Business Settings &rarr; System users &rarr; Generate token, with <code>ads_management</code>, <code>pages_manage_ads</code>, <code>pages_read_engagement</code>, <code>pages_show_list</code>. Needs a Business app with the Marketing API at developers.facebook.com.</td></tr>
+<tr><td colspan="2" style="background:#f4eef1"><b>Google</b></td></tr>
+<tr><td><code>GOOGLE_ADS_LOGIN_CUSTOMER_ID</code></td><td>Create BizBhAI's manager account (MCC) at ads.google.com/home/tools/manager-accounts. Its ID, like 123-456-7890.</td></tr>
+<tr><td><code>GOOGLE_ADS_DEVELOPER_TOKEN</code></td><td>Manager account &rarr; Admin &rarr; API Center. <b>Apply for Basic access now: Google takes a few days.</b> Until then it works only on test accounts.</td></tr>
+<tr><td><code>GOOGLE_ADS_CLIENT_ID</code><br><code>GOOGLE_ADS_CLIENT_SECRET</code></td><td>console.cloud.google.com &rarr; new project &rarr; enable <b>Google Ads API</b> and <b>YouTube Data API v3</b> &rarr; APIs &amp; Services &rarr; Credentials &rarr; Create OAuth client ID &rarr; type <i>Desktop app</i>.</td></tr>
+<tr><td><code>GOOGLE_ADS_REFRESH_TOKEN</code></td><td>Filled in automatically. Say "Log in to Google Ads" and sign in as BizBhAI in the browser.</td></tr>
+</table>
+<pre><span class="c"># what Claude runs for "Log in to Google Ads"</span>
+.venv/Scripts/python .claude/skills/make-ads/tools/google_launch.py --auth</pre>
+
+<h2>Step 3. What the client does (once per client)</h2>
+<ul class="check">
+<li><b>Meta:</b> give BizBhAI partner access to their <b>ad account</b> (manage campaigns) and <b>Facebook Page</b> (create ads). Then assign both to BizBhAI's system user in Business Settings.</li>
+<li><b>Meta:</b> add a payment method to the ad account; currency must be <b>INR</b>.</li>
+<li><b>WhatsApp ads:</b> link their WhatsApp Business number to the Facebook Page.</li>
+<li><b>Google:</b> accept BizBhAI's manager-account link request in Google Ads, and add a payment method.</li>
+<li><b>YouTube Shorts:</b> sign in to their YouTube channel once when Claude asks ("Log in to YouTube for maharani-jewellers"), so the videos upload as Unlisted by themselves. Or upload them yourself and give Claude the links.</li>
+</ul>
+
+<h2>Step 4. Fill in the client's details</h2>
+<table>
+<tr><th style="width:36%">clients/&lt;client&gt;/meta.json</th><th>Where to find it</th></tr>
+<tr><td><code>ad_account_id</code></td><td>Ads Manager: the number after <code>act=</code> in the address bar</td></tr>
+<tr><td><code>page_id</code></td><td>Facebook Page &rarr; About &rarr; Page transparency</td></tr>
+<tr><td><code>instagram_user_id</code></td><td>Optional: ads show under the client's Instagram name</td></tr>
+<tr><td><code>whatsapp_number</code></td><td>Needed if any campaign is a WhatsApp campaign</td></tr>
+<tr><td><code>latitude</code>, <code>longitude</code></td><td>Only for a circle around the shop; skip for all-India ads. Right-click the location in Google Maps; copy the first line</td></tr>
+<tr><th>clients/&lt;client&gt;/google.json</th><th>Where to find it</th></tr>
+<tr><td><code>customer_id</code></td><td>Top right of the client's Google Ads screen, like 123-456-7890</td></tr>
+<tr><td><code>latitude</code>, <code>longitude</code></td><td>Same as meta.json (circle only)</td></tr>
+</table>
+
+<h2>Step 5. Record the owner's approval</h2>
+<p>Show the owner the ads, budgets and dates. When they agree, fill in <code>ads/&lt;client&gt;/approval.json</code> (Claude never does this):</p>
+<pre>{
+  "approved": true,
+  "approved_by": "Owner's name, how they approved (call / WhatsApp / email)",
+  "approved_on": "2026-11-24",
+  "owner_confirmations": { "...every item...": true },
+  "approved_ads": ["bridal-sets-video", "everyday-pieces-video", "gifting-picks-video", "talk-first-video"],
+  "daily_budget_inr": 500,          <span class="c">total of ALL Meta campaigns (e.g. Rs 350 Reels + Rs 150 WhatsApp)</span>
+  "start_date": "2026-11-30",
+  "end_date": "2026-12-06"
+}</pre>
+<ul class="check">
+<li><code>approved_ads</code> lists exactly the ads switched on in <code>7_campaign.json</code>, across all Meta campaigns.</li>
+<li>Budget and dates match the plan exactly. Keep the owner's message as proof.</li>
+</ul>
+
+<h2>Step 6. Make the final ads (no DRAFT banner)</h2>
+<div class="say"><b>Say:</b> "Make the final ads for maharani-jewellers"</div>
+<pre>.venv/Scripts/python .claude/skills/make-ads/tools/render.py ads/maharani-jewellers --final</pre>
+<p>Writes the approved ads to <code>ads/&lt;client&gt;/final/</code>. Only these go to Meta and Google.</p>
+
+<h2>Step 7. Dry run: what's still missing?</h2>
+<div class="say"><b>Say:</b> "Dry run Meta and Google for maharani-jewellers"</div>
+<pre>.venv/Scripts/python .claude/skills/make-ads/tools/meta_launch.py ads/maharani-jewellers
+.venv/Scripts/python .claude/skills/make-ads/tools/google_launch.py ads/maharani-jewellers
+.venv/Scripts/python .claude/skills/make-ads/tools/google_launch.py ads/maharani-jewellers --validate  <span class="c"># Google checks it, creates nothing</span></pre>
+<p>Each lists anything missing ("fill in page_id", "approval.json: not approved", ".env: ... is empty"). Fix them until both say <b>Ready</b>.</p>
+
+<h2>Step 8. Build everything, paused</h2>
+<div class="say"><b>Say:</b> "Create the Meta and Google campaigns for maharani-jewellers"</div>
+<pre>.venv/Scripts/python .claude/skills/make-ads/tools/meta_launch.py ads/maharani-jewellers --create
+.venv/Scripts/python .claude/skills/make-ads/tools/google_launch.py ads/maharani-jewellers --create</pre>
+<table>
+<tr><th style="width:22%">Platform</th><th>What gets built (all paused)</th></tr>
+<tr><td>Meta</td><td>Every campaign in <code>7_campaign.json</code>: for example the Reels campaign (button "Shop now" &rarr; website) and the WhatsApp campaign (button "Send WhatsApp message"), each with its ad set and ads.</td></tr>
+<tr><td>Google</td><td>Uploads the Shorts to the client's YouTube as Unlisted, then builds the <b>Search</b> campaign (ads, keywords, call button) and the <b>YouTube Shorts</b> campaign (videos, logo, "Shop now" to the website).</td></tr>
+</table>
+<p>Keep the computer on and online until it finishes. If it stops halfway, ask again: it carries on without duplicates.</p>
+
+<h2>Step 9. Check it yourself</h2>
+<ul class="check">
+<li><b>Meta Ads Manager</b> (link from Claude): campaigns, budgets, dates, area, ages. Click an ad &rarr; Preview to see it on Instagram, Facebook and WhatsApp.</li>
+<li><b>Google Ads</b> (link from Claude): both campaigns, budgets, dates, location, keywords, the ad previews.</li>
+</ul>
+
+<h2>Step 10. Go live (this spends money)</h2>
+<div class="say"><b>Say:</b> "Go live on Meta and Google for maharani-jewellers"</div>
+<pre>.venv/Scripts/python .claude/skills/make-ads/tools/meta_launch.py ads/maharani-jewellers --go-live
+.venv/Scripts/python .claude/skills/make-ads/tools/google_launch.py ads/maharani-jewellers --go-live</pre>
+<p>Claude first repeats the client, budgets and dates for you to confirm. Meta and Google review each ad (usually within a day), then the ads start and stop on the planned dates by themselves.</p>
+
+<h2>Step 11. Track results and adjust</h2>
+<div class="say"><b>Say:</b> "What's the Meta and Google status for maharani-jewellers?"</div>
+<pre>.venv/Scripts/python .claude/skills/make-ads/tools/meta_launch.py ads/maharani-jewellers --status
+.venv/Scripts/python .claude/skills/make-ads/tools/google_launch.py ads/maharani-jewellers --status</pre>
+<ul>
+<li><b>Days 1-2:</b> Meta and Google are still learning. Don't judge yet.</li>
+<li><b>Day 7:</b> compare click-through rate (CTR), cost per website visit and cost per WhatsApp chat in Ads Manager and Google Ads. Keep the best ads; switch off the weakest.</li>
+<li><b>Change the Meta budget or dates:</b> get the owner's OK, edit both <code>7_campaign.json</code> and <code>approval.json</code>, then say "Update the Meta budget for maharani-jewellers" (it shows the change first; confirm to apply).</li>
+</ul>
+
+<h2 class="pb">All commands in one place</h2>
+<table>
+<tr><th style="width:42%">Command (add the client folder, e.g. ads/maharani-jewellers)</th><th>What it does</th><th style="width:10%">Money?</th></tr>
+<tr><td><code>render.py &lt;folder&gt; --final</code></td><td>Approved ads without the DRAFT banner</td><td>No</td></tr>
+<tr><td><code>meta_launch.py &lt;folder&gt;</code></td><td>Meta dry run: preview, lists what's missing</td><td>No</td></tr>
+<tr><td><code>meta_launch.py &lt;folder&gt; --create</code></td><td>Builds all Meta campaigns, paused</td><td>No</td></tr>
+<tr><td><code>meta_launch.py &lt;folder&gt; --go-live</code></td><td>Switches all Meta campaigns on</td><td><b>Yes</b></td></tr>
+<tr><td><code>meta_launch.py &lt;folder&gt; --status</code></td><td>Meta review status of each ad</td><td>No</td></tr>
+<tr><td><code>meta_launch.py &lt;folder&gt; --update [--yes]</code></td><td>Shows / applies a budget or date change</td><td>Changes it</td></tr>
+<tr><td><code>google_launch.py --auth</code></td><td>One-time Google login for BizBhAI</td><td>No</td></tr>
+<tr><td><code>google_launch.py --auth-youtube</code></td><td>Log in as the client's YouTube channel (Shorts upload)</td><td>No</td></tr>
+<tr><td><code>google_launch.py &lt;folder&gt;</code></td><td>Google dry run</td><td>No</td></tr>
+<tr><td><code>google_launch.py &lt;folder&gt; --validate</code></td><td>Google checks the requests, creates nothing</td><td>No</td></tr>
+<tr><td><code>google_launch.py &lt;folder&gt; --create</code></td><td>Uploads Shorts, builds Search + YouTube campaigns, paused</td><td>No</td></tr>
+<tr><td><code>google_launch.py &lt;folder&gt; --go-live</code></td><td>Switches the Google campaigns on</td><td><b>Yes</b></td></tr>
+<tr><td><code>google_launch.py &lt;folder&gt; --status</code></td><td>Google review status of each ad</td><td>No</td></tr>
+</table>
+<p class="small">Full path for every tool: <code>.venv/Scripts/python .claude/skills/make-ads/tools/&lt;tool&gt;</code>. Run from the project folder.</p>
+</body></html>
